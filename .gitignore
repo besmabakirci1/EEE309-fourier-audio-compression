@@ -1,0 +1,43 @@
+# --- Course documents (instructor's originals, group/student lists) stay local ---
+course_materials/
+*.zip
+Group List*.pdf
+*Group*List*
+*student*list*
+
+# --- Team's raw phone recordings stay local (privacy, size) ---
+data/raw/*
+!data/raw/README.md
+
+# --- Real listener answers and the private answer key stay local ---
+listening_test/responses/
+listening_test/private/
+listening_test/stimuli/
+
+# --- Results produced from REAL recordings / real listeners stay local until the team decides ---
+results/*/real/
+results/metrics/listening_test/
+
+# --- Python / environment ---
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+.ipynb_checkpoints/
+
+# --- OS / editor / temporary files ---
+.DS_Store
+*.tmp
+*.swp
+*~
+.idea/
+.vscode/
+tmp/
+
+# --- LaTeX build by-products (if the report is built locally) ---
+report/*.aux
+report/*.log
+report/*.out
+report/*.pdf
