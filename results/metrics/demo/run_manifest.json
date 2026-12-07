@@ -1,9 +1,9 @@
 {
-  "run_id": "20261207T072620Z-1445b3",
+  "run_id": "20261207T072743Z-7beeca",
   "data": "SYNTHETIC",
   "note": "SYNTHETIC demo signals - pipeline check, NOT a real recording",
-  "created_utc": "2026-12-07T07:26:22+00:00",
-  "git_commit": "7e7fc22",
+  "created_utc": "2026-12-07T07:27:45+00:00",
+  "git_commit": "7112590",
   "python": "3.15.2",
   "numpy": "2.5.5",
   "block_length": 1024,
@@ -57,9 +57,9 @@
     "figures/demo/SYNTHETIC_snr_vs_bitrate_overlap_cost.png": "6403a9eb3070e408e9b00d95ba5a7dfad9aa4eb9ca2a18db9364d2b354ccbaba",
     "figures/demo/SYNTHETIC_snr_vs_fraction_speech_vs_music.png": "d78b541dc86e08b835328fc2b44fe4300c550076aef8a3d06a6f61a073fcade6",
     "figures/demo/SYNTHETIC_speech_blocking_before_after.png": "33630101621333e2b3a8322fd04511c7505d6862d7323e86301f18b932b0ad68",
-    "metrics/demo/blocking_comparison.csv": "2297ac7513e62135c3a84e57ed41109e9710920957f95ab7756a8ff45985da05",
-    "metrics/demo/snr_measurements.csv": "bfe3662c464e29ff89e9ec229a4822e6698d46f129db09796e0bf2c631f3b1d7",
-    "metrics/demo/wav_files_vs_coding_cost.csv": "d741ed98e8ff907be0c5ade8b3827b08f1175a6ed6e25da481d28be861e84eba"
+    "metrics/demo/blocking_comparison.csv": "e40f4db3789621eb094b19e9b48fa9fb5f0f2bcd283d82e58cb45332fcd20715",
+    "metrics/demo/snr_measurements.csv": "69eec72459e4be14e1b8336def957bb0138d297bcf703d350b8612c31eccc19c",
+    "metrics/demo/wav_files_vs_coding_cost.csv": "2361c658926d9d4f694251677f446ccd238e266379775964855ec2f77d02d62f"
   },
   "showcase_outputs": {
     "showcase/data/demo/audio/SYNTHETIC_music_BLOCKING_rect_keep005p0pct.wav": "3db5e97b0b1eb0ecca1e1b613469f154d2efcdf646e0a7256cc6db752d2de018",
@@ -80,7 +80,7 @@
     "showcase/data/demo/audio/SYNTHETIC_speech_dft_rect_keep050p0pct.wav": "05016f950ffea54ef22d948d9351738afc8f4a6351e28d901c7dc1033c337efb",
     "showcase/data/demo/audio/SYNTHETIC_speech_dft_rect_keep100p0pct.wav": "198462103294348e3438004356c11cd4cde740dd37f3fbd5f621ec771ec1feca",
     "showcase/data/demo/audio/SYNTHETIC_speech_original.wav": "198462103294348e3438004356c11cd4cde740dd37f3fbd5f621ec771ec1feca",
-    "showcase/data/demo/data.js": "790399f2f58c94f86e356d10dc4f5edc086650f305f4bdbf5d6f57feabc24495",
-    "showcase/data/demo/data.json": "3956356a71b571ee423ef28770cf893f4b77e6c157322433b21909280ba85340"
+    "showcase/data/demo/data.js": "d20d61a32415c17ce49cf68307d73f6f1b9738765f50808ecfeb73f1d72b0555",
+    "showcase/data/demo/data.json": "63cb0103a4e9d03048b6de725cc8f8babab560a1425e1ed0f029ea140d2f5b44"
   }
 }
