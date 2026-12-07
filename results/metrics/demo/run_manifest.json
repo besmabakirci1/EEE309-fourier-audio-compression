@@ -1,9 +1,9 @@
 {
-  "run_id": "20261207T065309Z-f1bb9b",
+  "run_id": "20261207T065319Z-9cba7f",
   "data": "SYNTHETIC",
   "note": "SYNTHETIC demo signals - pipeline check, NOT a real recording",
-  "created_utc": "2026-12-07T06:53:10+00:00",
-  "git_commit": null,
+  "created_utc": "2026-12-07T06:53:20+00:00",
+  "git_commit": "adeb6d7",
   "python": "3.15.2",
   "numpy": "2.5.5",
   "block_length": 1024,
@@ -56,8 +56,8 @@
     "figures/demo/SYNTHETIC_snr_vs_bitrate_overlap_cost.png": "316bde0b4d2d3d91b086c34f9187103607f79c1993de948abe3e931d35a2705d",
     "figures/demo/SYNTHETIC_snr_vs_fraction_speech_vs_music.png": "572910bd24a9f85d92b2464dba67c25beb5f8f69e2f25e2d4e760fdad5f3e669",
     "figures/demo/SYNTHETIC_speech_blocking_before_after.png": "33630101621333e2b3a8322fd04511c7505d6862d7323e86301f18b932b0ad68",
-    "metrics/demo/blocking_comparison.csv": "ad1d56284b639ea3169a0c21227b4d0e963d8ff8563b19287aa29fbd5ac23f01",
-    "metrics/demo/snr_measurements.csv": "24a9491a92b4ea7818d690e3eb8313843a99b9525220bffcd853872ce0618b3f",
-    "metrics/demo/wav_files_vs_coding_cost.csv": "8dd9cf0995af30313e1086a1921f13863e29bfeddd3ac847c88acbf3eda2cbe6"
+    "metrics/demo/blocking_comparison.csv": "96fdddc8ecb5e8207bc41a1dbb2ec93a6693396ce3d49e500d530e9bc831a44b",
+    "metrics/demo/snr_measurements.csv": "78ac4ff29807bc52957745c61136210142dd8e2586654af8a62123b8db769b2e",
+    "metrics/demo/wav_files_vs_coding_cost.csv": "3734c3be7a02c92be84d6d8321f807fb748c05c5e106b1db532da2af9d6d1a16"
   }
 }
