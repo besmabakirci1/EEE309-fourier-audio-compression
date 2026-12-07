@@ -17,6 +17,10 @@ listening_test/stimuli/
 # --- Results produced from REAL recordings / real listeners stay local until the team decides ---
 results/*/real/
 results/metrics/listening_test/
+showcase/data/real/
+
+# --- Node (only needed to rebuild slides.pptx) ---
+node_modules/
 
 # --- Python / environment ---
 .venv/

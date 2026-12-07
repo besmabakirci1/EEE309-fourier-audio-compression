@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How much sound can we throw away? — EEE309 Project 13 live demo</title>
+<link rel="stylesheet" href="style.css">
+<!-- Everything is local: works without internet. -->
+<script src="vendor/plotly.min.js"></script>
+<script src="story.js"></script>
+<script src="plots.js"></script>
+<script src="data/current.js"></script>
+</head>
+<body>
+<header class="top">
+  <div>
+    <h1>How much sound can we throw away?</h1>
+    <p class="sub">Keep only the strongest DFT coefficients of every 1024-sample block, then rebuild the sound.</p>
+  </div>
+  <div id="source-badge" class="badge" role="status">loading…</div>
+</header>
+
+<section class="controls" aria-label="Main controls">
+  <div class="group">
+    <span class="label">Signal</span>
+    <div class="seg" id="sig-buttons">
+      <button data-sig="speech" title="Key: S">Speech</button>
+      <button data-sig="music" title="Key: M">Music</button>
+    </div>
+  </div>
+  <div class="group">
+    <span class="label">Coefficients kept</span>
+    <div class="seg" id="stop-buttons"></div>
+  </div>
+  <div class="group">
+    <span class="label">Listen</span>
+    <button id="play" class="play" title="Key: Space">▶ Play</button>
+    <div class="seg ab" id="ab-buttons">
+      <button data-ab="original" class="orig" title="Key: A">Original</button>
+      <button data-ab="reconstructed" class="recon" title="Key: A">Reconstructed</button>
+    </div>
+  </div>
+  <div class="readout" aria-live="polite">
+    <div><span class="k">Actually kept</span><span class="v" id="r-kept">–</span></div>
+    <div><span class="k">SNR</span><span class="v" id="r-snr">–</span></div>
+    <div><span class="k">Coding cost</span><span class="v" id="r-cost">–</span></div>
+  </div>
+</section>
+
+<nav class="tabs" role="tablist">
+  <button role="tab" data-tab="block" title="Key: 1">① Block spectrum</button>
+  <button role="tab" data-tab="three" title="Key: 2">② Explore in 3D</button>
+  <button role="tab" data-tab="boundary" title="Key: 3">③ Hear the block boundary</button>
+  <button role="tab" data-tab="snr" title="Key: 4">④ SNR vs. coefficients kept</button>
+</nav>
+
+<main>
+  <section class="panel" id="tab-block">
+    <h2 class="plot-title" id="block-title"></h2>
+    <div class="plot tall" id="p-spectrum"></div>
+    <div class="row">
+      <button id="prev-block" title="Key: ←">◀ Previous block</button>
+      <button id="next-block" title="Key: → or N">Next block ▶</button>
+      <input type="range" id="block-slider" min="0" max="0" value="0" aria-label="Block">
+      <label class="check"><input type="checkbox" id="follow" checked> follow playback</label>
+    </div>
+    <p class="note" id="block-note"></p>
+  </section>
+
+  <section class="panel" id="tab-three" hidden>
+    <div class="row">
+      <div class="seg" id="view3-buttons">
+        <button data-ab="original" class="orig">Original</button>
+        <button data-ab="reconstructed" class="recon">Reconstructed</button>
+      </div>
+      <div class="seg" id="mode3-buttons">
+        <button data-mode="3d">3D surface</button>
+        <button data-mode="2d">2D spectrogram</button>
+      </div>
+      <span class="note" id="three-note"></span>
+    </div>
+    <div class="plot tall3" id="p-three"></div>
+  </section>
+
+  <section class="panel" id="tab-boundary" hidden>
+    <div class="row">
+      <button id="b-play" class="play">▶ Play from just before the boundary</button>
+      <div class="seg" id="b-ab">
+        <button data-b="rect">No overlap</button>
+        <button data-b="overlap">50% overlap</button>
+      </div>
+      <div class="seg" id="b-zoom">
+        <button data-z="largest">Largest edge jump</button>
+        <button data-z="typical">Typical edge</button>
+      </div>
+    </div>
+    <div class="plot tall" id="p-boundary"></div>
+    <p class="note big" id="boundary-note"></p>
+  </section>
+
+  <section class="panel" id="tab-snr" hidden>
+    <div class="plot tall" id="p-snr"></div>
+    <p class="note" id="snr-note"></p>
+  </section>
+</main>
+
+<footer>
+  Keys: S/M signal · 1–4 tabs · ↑/↓ coefficients kept · Space play/pause · A original ↔ reconstructed · ←/→ block ·
+  <span id="run-id"></span>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

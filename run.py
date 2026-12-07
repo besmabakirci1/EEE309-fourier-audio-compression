@@ -2,6 +2,7 @@
 
   python run.py demo                                   # synthetic signals, no recordings needed
   python run.py analyze --speech data/raw/speech.wav --music data/raw/music.wav
+  python run.py showcase                               # live demo in the browser (offline)
   python run.py listening-test --speech data/raw/speech.wav --music data/raw/music.wav
   python run.py score --key listening_test/private/answer_key_<session>.csv \
                       --responses listening_test/responses/*.csv
@@ -23,6 +24,7 @@ from src import demo_signals, experiment, listening  # noqa: E402
 from src.audio_io import read_wav, sha256_of, write_wav  # noqa: E402
 
 RESULTS = ROOT / "results"
+SHOWCASE = ROOT / "showcase"
 
 
 def _load(args):
@@ -72,16 +74,38 @@ def cmd_demo(args):
         write_wav(demo_dir / f"SYNTHETIC_{name}.wav", fs, x)
     print(f"  inputs saved in {demo_dir.relative_to(ROOT)}/")
     manifest = experiment.run(signals, "demo", RESULTS, synthetic=True, sources=sources,
-                              include_dct=not args.no_dct)
+                              include_dct=not args.no_dct, showcase_dir=SHOWCASE / "data",
+                              seed=demo_signals.DEMO_SEED)
     _summary(manifest, "demo")
+    return manifest
 
 
 def cmd_analyze(args):
     print("Reading recordings ...")
     signals, sources = _load(args)
     manifest = experiment.run(signals, args.tag, RESULTS, synthetic=False, sources=sources,
-                              include_dct=not args.no_dct)
+                              include_dct=not args.no_dct, showcase_dir=SHOWCASE / "data",
+                              seed=int(sources["speech"]["sha256"][:8], 16))
     _summary(manifest, args.tag)
+    return manifest
+
+
+def cmd_showcase(args):
+    """Run the normal experiment (demo or our recordings) and open the live demo."""
+    if args.speech and args.music:
+        args.tag, args.no_dct = "real", False
+        cmd_analyze(args)
+    elif args.speech or args.music:
+        raise ValueError("give both --speech and --music, or neither (synthetic demo)")
+    else:
+        args.no_dct = False   # same outputs as `python run.py demo`
+        cmd_demo(args)
+    page = SHOWCASE / "index.html"
+    print(f"\nLive demo: {page.relative_to(ROOT)}")
+    print(f"Slides:    {(ROOT / 'presentation' / 'index.html').relative_to(ROOT)}")
+    if not args.no_open:
+        import webbrowser
+        webbrowser.open(page.as_uri())
 
 
 def cmd_listening(args):
@@ -133,6 +157,11 @@ def main(argv=None):
     a.add_argument("--tag", default="real", help="output sub-folder name (default: real)")
     a.add_argument("--no-dct", action="store_true", help="skip the optional DCT comparison")
     a.set_defaults(func=cmd_analyze)
+
+    sh = sub.add_parser("showcase", help="prepare and open the live classroom demo")
+    add_inputs(sh, False)
+    sh.add_argument("--no-open", action="store_true", help="do not open the browser")
+    sh.set_defaults(func=cmd_showcase)
 
     lt = sub.add_parser("listening-test", help="make coded clips + forms for a blind test")
     add_inputs(lt, False)

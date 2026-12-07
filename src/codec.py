@@ -139,11 +139,26 @@ def coefficient_energy(coeffs: np.ndarray, transform: str, n: int = BLOCK) -> np
     return coeffs**2
 
 
+def magnitude_order(coeffs: np.ndarray) -> np.ndarray:
+    """Positions of each block sorted from largest to smallest |coefficient|
+    (stable, so ties keep the lower frequency first)."""
+    return np.argsort(-np.abs(coeffs), axis=1, kind="stable")
+
+
+def magnitude_rank(coeffs: np.ndarray) -> np.ndarray:
+    """rank[b, k] = 0 for the largest coefficient of block b, 1 for the next...
+    The kept set of `select_largest` is always {k : rank < number kept}."""
+    order = magnitude_order(coeffs)
+    rank = np.empty_like(order)
+    np.put_along_axis(rank, order, np.arange(order.shape[1])[None, :], axis=1)
+    return rank
+
+
 def select_largest(coeffs: np.ndarray, k_target: int, transform: str, n: int = BLOCK) -> np.ndarray:
     """Boolean mask of kept positions, per block, with at most k_target
     coefficients kept per block (conjugate pairs count 2)."""
     costs = coefficient_costs(transform, n)
-    order = np.argsort(-np.abs(coeffs), axis=1, kind="stable")
+    order = magnitude_order(coeffs)
     cum = np.cumsum(costs[order], axis=1)
     keep_sorted = cum <= k_target
     mask = np.zeros(coeffs.shape, dtype=bool)
@@ -190,6 +205,7 @@ class CodecResult:
     parseval_predicted_error: float | None  # only for "rect"
     padded_error_energy: float | None       # only for "rect": error over all padded blocks
     blocks_kept: np.ndarray = field(repr=False)
+    keep_mask: np.ndarray = field(repr=False, default=None)  # [blocks, positions]
 
     @property
     def actual_fraction(self) -> float:
@@ -270,6 +286,7 @@ def compress(
         # only, so an error measured there says nothing; report it for "rect".
         padded_error_energy=float(np.sum((xp - y_padded) ** 2)) if framing == "rect" else None,
         blocks_kept=kept_per_block,
+        keep_mask=mask,
     )
 
 

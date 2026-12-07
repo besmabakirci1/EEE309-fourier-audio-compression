@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compressing Sound by Throwing Away Fourier Coefficients — Group 13</title>
+<link rel="stylesheet" href="deck.css">
+<!-- Offline: all scripts and audio are local files. -->
+<script src="../showcase/vendor/plotly.min.js"></script>
+<script src="../showcase/story.js"></script>
+<script src="../showcase/plots.js"></script>
+<script src="../showcase/data/current.js"></script>
+</head>
+<body>
+<div id="stage">
+
+<!-- 1 HOOK -->
+<section class="slide" data-steps="1" id="s1">
+  <div class="kicker">EEE309/EEE311 Signals and Systems · Group 13 · Project 13</div>
+  <h1>Which one kept only 10% of the coefficients?</h1>
+  <div class="hook">
+    <div class="card hook-card" id="hook-A">
+      <div class="big-letter">A</div>
+      <button class="audio-btn" data-src="hook.A">▶ Play sound A</button>
+      <div class="reveal-label"></div>
+    </div>
+    <div class="card hook-card" id="hook-B">
+      <div class="big-letter">B</div>
+      <button class="audio-btn" data-src="hook.B">▶ Play sound B</button>
+      <div class="reveal-label"></div>
+    </div>
+  </div>
+  <p class="answer" id="hook-answer"></p>
+  <div class="source-badge"></div>
+  <aside class="notes">
+    Say: "Listen to two versions of the same sound. One is the original. The other kept only 10% of its Fourier coefficients. Raise your hand for A or B."
+    Click "Play sound A", then "Play sound B" (each about 6 s). Ask for hands.
+    Press → once: the answer appears on this slide (orange = the 10% version, blue = original). Press → again for the next slide.
+    If the data badge says SYNTHETIC, say: "These are computer-made test sounds; our phone recordings replace them later."
+  </aside>
+</section>
+
+<!-- 2 METHOD -->
+<section class="slide" data-steps="3" id="s2">
+  <h2>One 1024-sample block, four steps</h2>
+  <ol class="steps">
+    <li data-step="1">Cut a block<br><small>1024 samples</small></li>
+    <li data-step="2">DFT<br><small>1024 coefficients</small></li>
+    <li data-step="3">Keep the largest<br><small>10% · conjugate pairs together</small></li>
+    <li data-step="4">Inverse DFT<br><small>rebuild the block</small></li>
+  </ol>
+  <div class="method">
+    <div class="mpanel" data-stage="1"><div class="plot" id="m1"></div><p>The waveform of one block of the recording.</p></div>
+    <div class="mpanel" data-stage="2"><div class="plot" id="m2"></div><p>Its DFT: most of the energy sits in a few coefficients.</p></div>
+    <div class="mpanel" data-stage="3"><div class="plot" id="m3"></div><p><b class="o">Kept</b> = the largest 10%. The rest (faint) are set to zero.</p></div>
+    <div class="mpanel" data-stage="4"><div class="plot" id="m4"></div><p><b class="b">Original</b> vs <b class="o">reconstructed</b> from 10% of the coefficients.</p></div>
+  </div>
+  <aside class="notes">
+    Step 1 shows when the slide opens; press → three more times for steps 2-4 (the step chips light up).
+    1: "We cut the sound into blocks of 1024 samples. This is one of them."
+    2: "The DFT turns those 1024 samples into 1024 frequency coefficients."
+    3: "We keep only the largest ones - here 10%. For a real signal, coefficient k and N−k are mirror images, so we keep or drop them together."
+    4: "Inverse DFT. Orange is what we rebuild from 10% of the numbers; blue is the original."
+    Storage note if asked: each kept coefficient also needs its index, real part and imaginary part.
+  </aside>
+</section>
+
+<!-- 3 LIVE -->
+<section class="slide" data-steps="0" id="s3">
+  <h2>Live experiment: same budget, speech vs. music</h2>
+  <div class="two">
+    <div class="shot-wrap"><img src="assets/demo_screenshot.png" alt="Screenshot of the live demo: block spectrum with kept coefficients in orange"></div>
+    <div class="live-side">
+      <a class="big-link" href="../showcase/index.html" target="_blank" rel="noopener">Open the live demo ↗</a>
+      <ol class="live-steps">
+        <li>Speech, 10% kept: play, then switch <b class="b">Original</b> ↔ <b class="o">Reconstructed</b></li>
+        <li>Same 10% for music</li>
+        <li>Go down to 1% and listen again</li>
+      </ol>
+      <p class="muted">Offline file: showcase/index.html · or run <code>python run.py showcase</code></p>
+    </div>
+  </div>
+  <aside class="notes">
+    Click "Open the live demo" (opens a new tab). Click order in the demo:
+    1. Tab ① Block spectrum is open. Click Speech, then 10%. Click Play (or Space). After 2 s click Original, then Reconstructed (key A) - playback continues from the same moment.
+    2. Point at the readouts: "actually kept" and SNR.
+    3. Click Music (key M), keep 10%. Play, toggle A. Say the SNR value from the readout.
+    4. Click 1% (↓ key). Toggle A again. Ask: who hears the difference now?
+    5. Optional (30 s): tab ② Explore in 3D, drag to rotate, click Reconstructed - the camera stays.
+    Close the tab and return to the slides (Cmd+W or click this tab).
+    Backup if the browser fails: the 2D figures in results/figures/demo/.
+  </aside>
+</section>
+
+<!-- 4 RESULTS -->
+<section class="slide" data-steps="0" id="s4">
+  <h2>Results: SNR vs. coefficients kept</h2>
+  <div class="two wide-left">
+    <div class="plot" id="r-snr"></div>
+    <div class="side">
+      <div class="card sample">
+        <div class="sample-title">Speech · 10% kept</div>
+        <button class="audio-btn b" data-src="speech.original">▶ Original</button>
+        <button class="audio-btn o" data-src="speech.0.1">▶ 10% kept</button>
+        <div class="sample-num" id="r-speech-snr"></div>
+      </div>
+      <div class="card sample">
+        <div class="sample-title">Music · 10% kept</div>
+        <button class="audio-btn b" data-src="music.original">▶ Original</button>
+        <button class="audio-btn o" data-src="music.0.1">▶ 10% kept</button>
+        <div class="sample-num" id="r-music-snr"></div>
+      </div>
+    </div>
+  </div>
+  <p class="caption" id="r-caption"></p>
+  <div class="source-badge"></div>
+  <aside class="notes">
+    Say what the curves show: more coefficients kept → higher SNR; read the two SNR values at 10% from the cards.
+    Click "▶ Original" then "▶ 10% kept" for speech, then for music.
+    The 100% point is not drawn: keeping everything gives a lossless result (only rounding error).
+    If the badge says SYNTHETIC: "These numbers are from our synthetic test signals; the report will use our recordings."
+  </aside>
+</section>
+
+<!-- 5 BLOCK BOUNDARIES -->
+<section class="slide" data-steps="0" id="s5">
+  <h2>Block boundaries: no overlap vs. 50% overlap</h2>
+  <div class="two wide-left">
+    <div class="plot" id="b-plot"></div>
+    <div class="side">
+      <div class="card sample">
+        <div class="sample-title">Same moment, 5% kept</div>
+        <button class="audio-btn o" data-src="blocking.rect">▶ No overlap</button>
+        <button class="audio-btn o" data-src="blocking.overlap">▶ 50% overlap</button>
+        <p class="muted small">Starts 1 s before the marked boundary.</p>
+      </div>
+      <div class="card measure" id="b-measure"></div>
+    </div>
+  </div>
+  <p class="caption" id="b-caption"></p>
+  <div class="source-badge"></div>
+  <aside class="notes">
+    "Each block is coded on its own, so the error can jump at the block edge - you can see the step at the dotted line in the top plot."
+    Click "▶ No overlap", then "▶ 50% overlap" (both start just before the same boundary).
+    "With 50% overlap and a window whose shifted copies add up to one, the error fades out at block edges."
+    Read the measured numbers in the right box; mention the cost: twice as many blocks → about twice the bits.
+    This zoom is the boundary with the LARGEST jump in the clip - the demo tab ③ also shows a typical one.
+  </aside>
+</section>
+
+<!-- 6 CONCLUSION -->
+<section class="slide" data-steps="0" id="s6">
+  <h2>What the measurements support</h2>
+  <div class="concl">
+    <div class="card c1"><div class="num">1</div><p id="c1"></p></div>
+    <div class="card c2"><div class="num">2</div><p id="c2"></p></div>
+    <div class="card lim"><div class="num">!</div><p id="c3"></p></div>
+  </div>
+  <p class="thanks">Thank you — questions?</p>
+  <div class="source-badge"></div>
+  <aside class="notes">
+    Read conclusion 1 and 2 - both come straight from the measured numbers.
+    Limitation: we have not run the listening test yet, so we do not claim at which fraction people hear the difference.
+    Possible questions: How does MP3 differ? (psychoacoustic model, MDCT with overlap, quantisation and entropy coding.)
+    Why does 100% cost more than the WAV? (each kept coefficient also needs an index).
+  </aside>
+</section>
+
+</div>
+<div id="notes-panel" hidden></div>
+<div id="progress"></div>
+<script src="deck.js"></script>
+</body>
+</html>

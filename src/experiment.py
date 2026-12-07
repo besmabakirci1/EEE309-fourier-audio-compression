@@ -20,7 +20,7 @@ import numpy as np  # noqa: E402
 from . import codec  # noqa: E402
 from .audio_io import sha256_of, write_wav  # noqa: E402
 
-FRACTIONS = [0.01, 0.02, 0.05, 0.10, 0.20, 0.30, 0.50, 0.75, 1.00]
+FRACTIONS = [0.01, 0.02, 0.05, 0.10, 0.20, 0.25, 0.30, 0.50, 0.75, 1.00]
 AUDIO_FRACTIONS = [0.02, 0.05, 0.10, 0.20, 0.50]
 BLOCKING_FRACTION = 0.05
 
@@ -56,7 +56,8 @@ def _git_commit(root: Path) -> str | None:
 
 
 def run(signals: dict, tag: str, results_dir: Path, synthetic: bool,
-        sources: dict | None = None, include_dct: bool = True) -> dict:
+        sources: dict | None = None, include_dct: bool = True,
+        showcase_dir: Path | None = None, seed: int = 0) -> dict:
     """signals: {"speech": (fs, x), "music": (fs, x)}.
 
     Writes to results_dir/{audio,figures,metrics}/<tag>/ and returns the
@@ -184,6 +185,13 @@ def run(signals: dict, tag: str, results_dir: Path, synthetic: bool,
         for f in sorted(d.iterdir()):
             if f.is_file():
                 manifest["outputs"][str(f.relative_to(results_dir))] = sha256_of(f)
+    if showcase_dir is not None:
+        # live-demo / slide data, exported from THIS run's results (same run_id)
+        from . import showcase
+        files = showcase.export(signals, store, rows, blocking_rows, run_id, synthetic, note,
+                                tag, showcase_dir, BLOCKING_FRACTION, seed)
+        manifest["showcase_outputs"] = {str(f.relative_to(results_dir.parent)): sha256_of(f)
+                                        for f in files}
     (dirs["metrics"] / "run_manifest.json").write_text(json.dumps(manifest, indent=2))
     return manifest
 
