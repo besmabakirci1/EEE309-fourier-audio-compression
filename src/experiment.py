@@ -67,7 +67,7 @@ def run(signals: dict, tag: str, results_dir: Path, synthetic: bool,
     kind = "SYNTHETIC" if synthetic else "REAL"
     note = ("SYNTHETIC demo signals - pipeline check, NOT a real recording"
             if synthetic else "Real recordings (inputs listed in run_manifest.json)")
-    dirs = {k: results_dir / k / tag for k in ("audio", "figures", "metrics")}
+    dirs = {k: results_dir / k / tag for k in ("audio", "figures", "metrics", "listen")}
     for d in dirs.values():
         d.mkdir(parents=True, exist_ok=True)
         for old in d.iterdir():  # keep each folder = exactly one run
@@ -163,6 +163,11 @@ def run(signals: dict, tag: str, results_dir: Path, synthetic: bool,
     if include_dct:
         _plot_dft_vs_dct(rows, signals.keys(), note, dirs["figures"] / f"{kind}_OPTIONAL_dft_vs_dct.png")
 
+    # README quiz clips + spectrograms, cut from this run's reconstructions
+    from . import readme_assets
+    readme = readme_assets.export(signals, store, rows, run_id, kind, note,
+                                  dirs["listen"], dirs["figures"], seed)
+
     manifest = {
         "run_id": run_id,
         "data": kind,
@@ -179,6 +184,7 @@ def run(signals: dict, tag: str, results_dir: Path, synthetic: bool,
         "definition_of_K": "coefficients kept per 1024-sample block out of 1024; "
                            "a DFT conjugate pair counts 2, DC and Nyquist count 1",
         "inputs": sources or {},
+        "readme": readme,
         "outputs": {},
     }
     for d in dirs.values():

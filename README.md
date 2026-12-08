@@ -1,6 +1,116 @@
-# EEE309/EEE311 Signals and Systems — Group 13
+# Can you hear the missing frequencies?
 
-## Project 13 — Compressing Sound by Throwing Away Fourier Coefficients
+Two versions of the same 3-second speech-like clip. One is the original. In the
+other, only about **5 % of the Fourier coefficients** were kept and the rest set
+to zero. Both are written on the same volume scale (no per-clip normalisation).
+Listen to both, then decide which one is compressed.
+
+🎧 **[Listen to Clip A](results/listen/demo/clip_A.wav)** &nbsp;·&nbsp; 🎧 **[Listen to Clip B](results/listen/demo/clip_B.wav)**
+
+<sub>Headphones help.</sub>
+
+<details>
+<summary><b>Reveal the answer</b></summary>
+
+<br>
+
+**Clip B is the compressed one.** Clip A is the original.
+
+* Coefficients actually kept in this excerpt: **2394 of 48128 = 4.97 %**
+  (51 of 1024 per block; we asked for 5 %, a conjugate pair counts 2 so one
+  can be dropped). SNR of the excerpt: **25.1 dB**.
+* Same excerpt, same colour scale, before (left) and after (right):
+
+![Spectrogram of the same speech excerpt before and after keeping 4.97 % of the DFT coefficients](results/listen/demo/spectra.png)
+
+**What to look for:** above about 1 kHz the faint upper harmonics and the
+background hiss of Clip A turn black in Clip B (those coefficients were set to
+zero), and thin vertical stripes appear every 64 ms – the clicks at the block
+edges.
+
+> **This is a SYNTHETIC teaching example**, not a recording of a person: a
+> computer-made speech-like signal (`src/demo_signals.py`). It shows what the
+> coder does; it is not an experimental result. Our real phone recordings and
+> the blind listening test are still open tasks (see [Team TODO](#team-todo)).
+> Your guess is not recorded anywhere – this page collects no data.
+
+</details>
+
+<sub>Clips, picture and numbers come from experiment run `20261208T051046Z-edb261`
+(`python run.py demo`); every file's SHA-256 is in
+[`run_manifest.json`](results/metrics/demo/run_manifest.json).</sub>
+
+---
+
+## Try another comparison
+
+Each row is a file from the same experiment run as the clips above: the WAV,
+the SNR (measured over the whole 6 s signal, DFT, 1024-sample blocks, no
+overlap) and the spectrogram all come from run `20261208T051046Z-edb261`.
+
+<details>
+<summary><b>Speech</b> (synthetic, speech-like)</summary>
+
+<br>
+
+| Coefficients kept | Listen | Measured SNR |
+|---|---|---|
+| 100 % (original) | [original](results/audio/demo/SYNTHETIC_speech_original.wav) | – |
+| 50 % (actual 49.93 %) | [Listen: 50 %](results/audio/demo/SYNTHETIC_speech_dft_rect_keep050p0pct.wav) | **37.9 dB** |
+| 10 % (actual 9.87 %) | [Listen: 10 %](results/audio/demo/SYNTHETIC_speech_dft_rect_keep010p0pct.wav) | **29.8 dB** |
+| 5 % (actual 4.97 %) | [Listen: 5 %](results/audio/demo/SYNTHETIC_speech_dft_rect_keep005p0pct.wav) | **25.0 dB** |
+
+![Speech spectrogram: original, 50 %, 10 % and 5 % of coefficients kept](results/figures/demo/SYNTHETIC_speech_spectrogram_keep_levels.png)
+
+</details>
+
+<details>
+<summary><b>Music</b> (synthetic, music-like)</summary>
+
+<br>
+
+| Coefficients kept | Listen | Measured SNR |
+|---|---|---|
+| 100 % (original) | [original](results/audio/demo/SYNTHETIC_music_original.wav) | – |
+| 50 % (actual 49.92 %) | [Listen: 50 %](results/audio/demo/SYNTHETIC_music_dft_rect_keep050p0pct.wav) | **26.7 dB** |
+| 10 % (actual 9.96 %) | [Listen: 10 %](results/audio/demo/SYNTHETIC_music_dft_rect_keep010p0pct.wav) | **15.5 dB** |
+| 5 % (actual 4.88 %) | [Listen: 5 %](results/audio/demo/SYNTHETIC_music_dft_rect_keep005p0pct.wav) | **11.1 dB** |
+
+![Music spectrogram: original, 50 %, 10 % and 5 % of coefficients kept](results/figures/demo/SYNTHETIC_music_spectrogram_keep_levels.png)
+
+</details>
+
+All numbers: [`snr_measurements.csv`](results/metrics/demo/snr_measurements.csv) ·
+SNR curve for all fractions: [plot](results/figures/demo/SYNTHETIC_snr_vs_fraction_speech_vs_music.png).
+
+---
+
+## Rotate the spectrum yourself
+
+![Live demo preview: the 3D spectrum of the speech excerpt rotating, first original, then with 5 % of the coefficients kept](docs/img/showcase_3d_preview.gif)
+
+<sub>Recorded from `showcase/index.html` (tab ② *Explore in 3D*, speech, 5 % kept) with the data of run `20261208T051046Z-edb261`.</sub>
+
+There is **no hosted live demo** yet (the repository is private and has no
+GitHub Pages site), so the demo runs on your own computer – offline, no
+internet needed. Follow the [clean setup](#quick-start) once, then:
+
+```bash
+python run.py showcase
+```
+
+In the browser page that opens you can **drag the 3D plot to rotate it**, pick
+**Coefficients kept** (100 / 50 / 25 / 10 / 5 / 1 %), press **Play** and switch
+**Original ↔ Reconstructed** while the sound is playing (it continues from the
+same moment). Details: [Classroom demo and presentation](#classroom-demo-and-presentation).
+
+---
+
+## About the project
+
+**EEE309/EEE311 Signals and Systems — Group 13 · Project 13 — Compressing
+Sound by Throwing Away Fourier Coefficients.**
+Repository: <https://github.com/besmabakirci1/eee309-fourier-audio-compression> (private).
 
 **The idea in one question:** if we cut a recording into short pieces and, in
 every piece, keep only the strongest Fourier coefficients, how much data can we
@@ -13,10 +123,18 @@ signal-to-noise ratio (SNR), listen to the result, look at the clicks that
 appear at block edges ("blocking"), and reduce them with 50 % overlapping
 windows. This is the core idea behind MP3-style transform coding.
 
-* What the instructor requires, with page references: **[INSTRUCTIONS.md](INSTRUCTIONS.md)**
-* Report draft (follows the instructor's template): [report/report_draft.md](report/report_draft.md)
-* GitHub: **not created yet** — no GitHub login on the setup computer (see Team TODO → Setup).
-  The URL will be `https://github.com/<owner>/eee309-fourier-audio-compression` (private).
+| Document | Link |
+|---|---|
+| Instructor's requirements (with page references) | [INSTRUCTIONS.md](INSTRUCTIONS.md) |
+| Report draft (instructor's template order) | [report/report_draft.md](report/report_draft.md) |
+| Slides (HTML, main format – download the repo and open in a browser) | [presentation/index.html](presentation/index.html) |
+| Slides (PowerPoint / PDF backup) | [slides.pptx](presentation/slides.pptx) · [slides_backup.pdf](presentation/slides_backup.pdf) |
+| Speaker notes | [presentation/speaker_notes.md](presentation/speaker_notes.md) |
+| Listening-test guide | [listening_test/README.md](listening_test/README.md) |
+
+**Still open:** the real phone recordings and the blind listening test –
+see [Team TODO](#team-todo) → *Recordings* and *Listening experiment*. Until
+then every sound and number on this page is SYNTHETIC.
 
 ---
 
@@ -46,7 +164,7 @@ Finder and press Space, or run `afplay <file>`.
 > runs; they are **not** experimental results and must not appear in Section 4
 > of the report.
 
-Run the tests: `python -m pytest` (expected: `50 passed`).
+Run the tests: `python -m pytest` (expected: `54 passed`).
 
 All commands: `python run.py --help`.
 
@@ -129,6 +247,7 @@ eee309-fourier-audio-compression/
 ├── requirements.txt               Python packages to install
 ├── .gitignore                     files that stay on our own computers (course PDFs, recordings, answers)
 ├── run.py                         the ONE command to run: demo / analyze / showcase / listening-test / score
+├── docs/img/                      README images that are not experiment outputs (3D demo preview GIF)
 ├── course_materials/              instructor's ZIP and the three PDFs — local only, not on GitHub
 │   ├── original/                  untouched copy of the instructor's ZIP
 │   └── extracted/                 Group List, Project Proposals, Report Template PDFs
@@ -141,10 +260,12 @@ eee309-fourier-audio-compression/
 │   ├── demo_signals.py            makes the synthetic speech-like and music-like signals
 │   ├── experiment.py              runs all measurements, writes WAVs, figures, CSVs of one run
 │   ├── showcase.py                exports that same run's data for the live demo and the slides
+│   ├── readme_assets.py           README quiz clips (A/B) and spectrograms, cut from that same run
 │   └── listening.py               makes blind-test clips/forms and scores the answers
 ├── tests/
 │   ├── test_codec.py              49 checks: lossless at 100 %, Parseval, silence, last block, overlap …
-│   └── test_showcase.py           checks that the demo shows exactly the experiment's numbers and kept sets
+│   ├── test_showcase.py           checks that the demo shows exactly the experiment's numbers and kept sets
+│   └── test_readme.py             checks that the README's clips, answer and SNR values match the committed run
 ├── showcase/                      live classroom demo (open index.html; works offline)
 │   ├── index.html, style.css      the page and its look
 │   ├── app.js                     buttons, audio A/B switching, block stepping
@@ -160,6 +281,7 @@ eee309-fourier-audio-compression/
 │   ├── assets/                    demo screenshot and play-button icons used by the slides
 │   └── tools/                     build_pptx.js + rebuild.sh (regenerate PPTX/PDF/notes from the data)
 ├── results/
+│   ├── listen/demo/               README quiz: clip_A.wav, clip_B.wav (same excerpt) + before/after spectra.png
 │   ├── audio/demo/                listenable WAVs from the synthetic demo
 │   ├── figures/demo/              SNR plots and blocking before/after plots (synthetic)
 │   └── metrics/demo/              CSV numbers behind those plots + run_manifest.json
@@ -223,6 +345,8 @@ Passing a non-WAV file gives a clear error with the conversion command.
 | WAV file size vs computed coding cost | `results/metrics/demo/wav_files_vs_coding_cost.csv` | synthetic |
 | Which run produced all of the above (run id, inputs, SHA-256 of every output) | `results/metrics/demo/run_manifest.json` | synthetic |
 | Listenable WAVs: original, 2/5/10/20/50 % kept, blocking before/after, DCT | `results/audio/demo/` | synthetic |
+| README quiz clips (same 3 s excerpt, original vs ~5 % kept) and their spectra | `results/listen/demo/` (answer in `run_manifest.json` → `readme.quiz`) | synthetic |
+| Spectrograms original / 50 / 10 / 5 % (README "Try another comparison") | `results/figures/demo/SYNTHETIC_*_spectrogram_keep_levels.png` | synthetic |
 | Same set for our recordings | `results/*/real/` (after `analyze`) | **real — not produced yet** |
 | Listening-test scores and threshold | `results/metrics/listening_test/` (after `score`) | **real — not produced yet** |
 | Live-demo / slide data (spectra, kept sets, WAVs) from the same run | `showcase/data/demo/` | synthetic |
@@ -258,11 +382,9 @@ name next to a task when you take it — no one is assigned yet.
 
 ### Setup
 - [x] Local folder and Git repository with `.gitignore` (course PDFs, recordings, listener answers, `.venv/` kept local). *Done when:* `git status` is clean and `git check-ignore course_materials data/raw/x.wav` lists both.
-- [ ] **Create the private GitHub repo and push.** Not done: on the setup Mac `gh` had no login and the SSH key is not registered with GitHub. *Do:* run `gh auth login` once, then in the project folder
-  `gh repo create eee309-fourier-audio-compression --private --source=. --remote=origin --push`.
-  *Output:* private repo with all commits. *Done when:* `git ls-remote origin main` shows the same hash as `git rev-parse HEAD`, and the URL is written at the top of this README.
-- [ ] Invite all group members as collaborators on GitHub. *Done when:* every member can open the repo.
-- [ ] Every member runs the Quick start on their own computer. *Done when:* each sees `49 passed` and the demo table.
+- [x] Private GitHub repo created and pushed: <https://github.com/besmabakirci1/eee309-fourier-audio-compression>. *Checked 2026-12-08:* `git ls-remote origin main` = `git rev-parse HEAD`; visibility is private.
+- [ ] Invite all group members as collaborators on GitHub. *Done when:* every member can open the repo. (2026-12-08: only the owner has access.)
+- [ ] Every member runs the Quick start on their own computer. *Done when:* each sees `54 passed` and the demo table.
 
 ### Course documents
 - [x] Instructor's ZIP copied to `course_materials/original/`, three PDFs extracted to `course_materials/extracted/` (originals in Downloads untouched).
@@ -281,7 +403,7 @@ name next to a task when you take it — no one is assigned yet.
 - [ ] Team code review: at least one EEE and one CompEng member read `src/codec.py` and agree with the definition of K and the cost model. *Done when:* reviewers' names are added here and any changes are committed.
 
 ### Tests
-- [x] Automated tests: 100 % kept = lossless (all framings, DFT and DCT), Parseval energy check, silent signal, incomplete last block and very short signals, overlap windows sum to one, overlap reduces blocking, cost model, listening scorer. *Result:* `50 passed` in a fresh `.venv` (2026-12-07; 49 codec + 1 showcase test).
+- [x] Automated tests: 100 % kept = lossless (all framings, DFT and DCT), Parseval energy check, silent signal, incomplete last block and very short signals, overlap windows sum to one, overlap reduces blocking, cost model, listening scorer. *Result:* `54 passed` (2026-12-08; 49 codec + 1 showcase + 4 README tests).
 - [ ] Hand check for the report: pick one block of a real recording, compute its energy and the discarded-coefficient energy by hand (or in a notebook) and compare with the CSV. *Done when:* the numbers are in report §3.4.
 
 ### Recordings
@@ -308,6 +430,7 @@ name next to a task when you take it — no one is assigned yet.
 - [x] Live demo `python run.py showcase` (offline, Plotly bundled locally). *Checked 2026-12-07 in headless Chrome:* Speech/Music switch, all 6 fractions (12 WAVs load), readouts change with the fraction, Original ↔ Reconstructed switches at the same time point while playing, block view follows playback, highlighted kept coefficients = the coder's own kept set, 3D surface draws and keeps the camera when switching view, 2D spectrogram view, block-boundary A/B keeps time, SNR chart marks the selection and labels 100 % as lossless, no console errors. Automatic test: `tests/test_showcase.py`.
 - [x] 6-slide HTML deck `presentation/index.html`. *Checked in headless Chrome:* all slides and steps (hook reveal, 4-step method animation), all 8 sound buttons start and stop, demo link points to the local file, no console errors.
 - [x] `slides.pptx` built from the same data (passes the PPTX structure validator; all shapes inside the slide), `slides_backup.pdf` (6 pages), `speaker_notes.md`.
+- [ ] **README experiment:** someone other than the author opens the README on GitHub, plays Clip A and Clip B and the comparison links, and opens "Reveal the answer". *Done when:* it works for them without installing anything (see the note under the clip links on what GitHub does when a WAV link is clicked).
 - [ ] **Listen to the sound through real speakers** (the automated checks were muted). *Do:* open the demo and the deck on the presenting laptop, press every sound button. *Done when:* every button is audible, at a sensible volume, and Original/Reconstructed sound equally loud.
 - [ ] **Projector check** in the classroom (or on an external screen at 1920×1080 and 1280×720): full screen (`F`), text readable from the back row, colours distinguishable. *Done when:* someone in the last row confirms.
 - [ ] **Open `slides.pptx` in PowerPoint** and check that the native charts on slides 2, 4 and 5 look right and the embedded audio plays (our preview tool could not draw PowerPoint charts). *Done when:* checked on the presenting computer.
@@ -336,6 +459,7 @@ What Claude did:
 * created the folder structure, `.gitignore`, `requirements.txt`, `run.py` and all code in `src/`;
 * wrote the 49 tests in `tests/`, the listening-test guides and the report skeleton;
 * generated the synthetic demo signals and ran the demo and tests in a fresh virtual environment;
+* redesigned this README as a listening experiment (A/B clips, answer, comparisons, 3D preview) with `src/readme_assets.py` and `tests/test_readme.py` (2026-12-08);
 * built the live demo (`showcase/`), the HTML deck, the PPTX builder, the speaker notes and the PDF backup, and drove the demo and the deck in headless Chrome to check buttons, audio switching and charts (muted — not listened to).
 
 Checked automatically (by the tests and by Claude): lossless reconstruction at
