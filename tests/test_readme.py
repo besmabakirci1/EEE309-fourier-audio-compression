@@ -61,3 +61,50 @@ def test_comparison_tables_match_csv():
                         if f"SYNTHETIC_{name}_dft_rect_keep{p * 100:05.1f}".replace(".", "p") in l)
             assert f"actual {float(r['actual_fraction']) * 100:.2f} %" in line, line
             assert f"**{float(r['snr_db']):.1f} dB**" in line, line
+
+
+def _dft_rect_rows():
+    rows = csv.DictReader(open(ROOT / "results/metrics/demo/snr_measurements.csv"))
+    return {(r["signal"], float(r["requested_fraction"])): float(r["snr_db"]) for r in rows
+            if r["transform"] == "dft" and r["framing"] == "rect"}
+
+
+def test_second_guess_answer_matches_csv():
+    snr = _dft_rect_rows()
+    fracs = sorted(p for (_, p) in snr if p < 1)
+    assert all(snr[("music", p)] < snr[("speech", p)] for p in fracs)  # "every keep rate"
+    assert f"from {fracs[0] * 100:.0f} % to {fracs[-1] * 100:.0f} %" in README
+    sec = _section("**Second guess.**", "</details>")
+    assert "which had the larger reconstruction" in sec and "**Music.**" in sec
+    for p in (0.05, 0.1, 0.5):
+        line = next(l for l in sec.splitlines() if l.startswith(f"| {p * 100:.0f} % |"))
+        cells = [c.strip() for c in line.strip("|").split("|")]
+        for name, (c_snr, c_err) in (("speech", cells[1:3]), ("music", cells[3:5])):
+            s = snr[(name, p)]
+            assert c_snr == f"{s:.1f} dB", line
+            err = 100 * 10 ** (-s / 10)
+            assert abs(float(c_err.rstrip(" %")) - err) <= 0.5 * 10 ** -(len(c_err.split(".")[1]) - 2), line
+
+
+def test_video_is_built_from_the_committed_clips():
+    from src.audio_io import sha256_of
+    info = json.loads((ROOT / "docs/video/which_clip_is_compressed.json").read_text())
+    video = ROOT / "docs/video" / info["video"]
+    assert info["run_id"] == MANIFEST["run_id"]
+    assert sha256_of(video) == info["sha256"]
+    for key, h in info["source_clips_sha256"].items():
+        assert MANIFEST["outputs"][key] == h == sha256_of(ROOT / "results" / key)
+    # the README links no video until the upload; never a repo-relative video link
+    assert ".mp4)" not in README and "<video" not in README
+
+
+def test_task_table_matches_team_todo():
+    table = _section("## 3. Pick a team task", "\n---\n")
+    assert "Comment on an issue to claim it" in table
+    rows = [l for l in table.splitlines() if re.search(r"\| \[#\d\]", l)]
+    assert [re.search(r"#(\d)", l).group(1) for l in rows] == list("12345")
+    assert all("Ready to start" in l for l in rows[:2])
+    assert not any("Ready to start" in l for l in rows[2:])
+    todo = README[README.index("## Team TODO"):]
+    for n in "12345":
+        assert f"[#{n}](https://github.com/besmabakirci1/eee309-fourier-audio-compression/issues/{n})" in todo

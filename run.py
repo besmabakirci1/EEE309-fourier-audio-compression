@@ -6,6 +6,7 @@
   python run.py listening-test --speech data/raw/speech.wav --music data/raw/music.wav
   python run.py score --key listening_test/private/answer_key_<session>.csv \
                       --responses listening_test/responses/*.csv
+  python run.py readme-video                           # README "Which clip is compressed?" MP4 (macOS)
   python run.py --help
 """
 
@@ -137,6 +138,14 @@ def cmd_score(args):
     print(f"Saved to {out.relative_to(ROOT)}/")
 
 
+def cmd_readme_video(args):
+    from src import readme_video
+    info = readme_video.build(ROOT)
+    out = ROOT / "docs" / "video" / info["video"]
+    print(f"\nVideo for the README: {out}")
+    print(f"  run {info['run_id']}, {info['timeline_s']['total']:.1f} s, details in {out.with_suffix('.json').name}")
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description="EEE309 Project 13: compressing sound by "
                                  "throwing away Fourier coefficients.")
@@ -172,6 +181,9 @@ def main(argv=None):
     s.add_argument("--key", required=True, help="private answer key CSV")
     s.add_argument("--responses", nargs="+", required=True, help="filled-in form CSVs")
     s.set_defaults(func=cmd_score)
+
+    v = sub.add_parser("readme-video", help="make the README's A/B MP4 from the committed quiz clips (macOS)")
+    v.set_defaults(func=cmd_readme_video)
 
     args = ap.parse_args(argv)
     try:

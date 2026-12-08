@@ -1,13 +1,24 @@
 # Can you hear the missing frequencies?
 
-Two versions of the same 3-second speech-like clip. One is the original. In the
-other, only about **5 % of the Fourier coefficients** were kept and the rest set
-to zero. Both are written on the same volume scale (no per-clip normalisation).
-Listen to both, then decide which one is compressed.
+**EEE309/EEE311 Signals and Systems · Group 13 · Project 13: Compressing Sound
+by Throwing Away Fourier Coefficients.** We keep only the strongest Fourier
+coefficients of a sound and ask when people start to hear what is missing, for
+speech and for music. New here? Do the one-minute experiment below, then pick
+a task.
+
+## 1. Listen and guess
+
+**Which clip is compressed?** Two versions of the same 3-second speech-like
+clip: one is the original, the other had most of its Fourier coefficients set
+to zero. Both are on the same volume scale (no per-clip normalisation).
+
+<!-- README VIDEO: replace this line with the uploaded docs/video/which_clip_is_compressed.mp4 (see Team TODO → Classroom demo and presentation). -->
 
 🎧 **[Listen to Clip A](results/listen/demo/clip_A.wav)** &nbsp;·&nbsp; 🎧 **[Listen to Clip B](results/listen/demo/clip_B.wav)**
 
-<sub>Headphones help. GitHub has no built-in audio player: a link opens the file's GitHub page, and its download button saves the WAV (3 s, 94 KB), which then plays in any media player.</sub>
+<sub>Headphones help. A WAV link opens the file's GitHub page; its download button saves the WAV (3 s, 94 KB), which plays in any media player.</sub>
+
+## 2. Reveal the answer
 
 <details>
 <summary><b>Reveal the answer</b></summary>
@@ -28,17 +39,57 @@ background hiss of Clip A turn black in Clip B (those coefficients were set to
 zero), and thin vertical stripes appear every 64 ms – the clicks at the block
 edges.
 
-> **This is a SYNTHETIC teaching example**, not a recording of a person: a
-> computer-made speech-like signal (`src/demo_signals.py`). It shows what the
-> coder does; it is not an experimental result. Our real phone recordings and
-> the blind listening test are still open tasks (see [Team TODO](#team-todo)).
-> Your guess is not recorded anywhere – this page collects no data.
+**Second guess.** At the same keep rate, which had the larger reconstruction
+error relative to its signal: speech or music?
+
+<details>
+<summary><b>Answer for our synthetic examples</b></summary>
+
+<br>
+
+**Music.** In this run the music-like signal had the lower SNR, so the larger
+error relative to its own energy, at every keep rate from 1 % to 75 %
+(whole 6 s signals, DFT, 1024-sample blocks, no overlap):
+
+| Keep rate | Speech SNR | Speech error / signal energy | Music SNR | Music error / signal energy |
+|---|---|---|---|---|
+| 5 % | 25.0 dB | 0.32 % | 11.1 dB | 7.75 % |
+| 10 % | 29.8 dB | 0.11 % | 15.5 dB | 2.80 % |
+| 50 % | 37.9 dB | 0.016 % | 26.7 dB | 0.22 % |
+
+This holds only for these two SYNTHETIC signals, and SNR is not hearing: a
+larger error is not automatically a more audible one. What listeners actually
+notice is left to the real blind listening test
+([#4](https://github.com/besmabakirci1/eee309-fourier-audio-compression/issues/4)).
 
 </details>
 
-<sub>Clips, picture and numbers come from experiment run `20261208T051046Z-edb261`
+> **This is a SYNTHETIC teaching example**, not a recording of a person: a
+> computer-made speech-like signal (`src/demo_signals.py`). It shows what the
+> coder does; it is not an experimental result. Your guess is not recorded
+> anywhere – this page collects no data.
+
+</details>
+
+<sub>Clips, pictures and numbers come from experiment run `20261208T051046Z-edb261`
 (`python run.py demo`); every file's SHA-256 is in
 [`run_manifest.json`](results/metrics/demo/run_manifest.json).</sub>
+
+## 3. Pick a team task
+
+**Comment on an issue to claim it.** Nobody is assigned yet. Each issue says
+what to deliver, where the files go and when it counts as done.
+
+| Task | Issue | Status |
+|---|---|---|
+| 🎙️ Record the speech clip | [#1](https://github.com/besmabakirci1/eee309-fourier-audio-compression/issues/1) | **Ready to start** |
+| 🎸 Record the music clip | [#2](https://github.com/besmabakirci1/eee309-fourier-audio-compression/issues/2) | **Ready to start** |
+| 📊 Analyse our real recordings | [#3](https://github.com/besmabakirci1/eee309-fourier-audio-compression/issues/3) | Waiting for #1 and #2 |
+| 🧪 Run the blind listening test | [#4](https://github.com/besmabakirci1/eee309-fourier-audio-compression/issues/4) | Waiting for #1 and #2 (rehearsal can start now) |
+| 📝 Update the report and slides with real results | [#5](https://github.com/besmabakirci1/eee309-fourier-audio-compression/issues/5) | Waiting for #3 and #4 |
+
+All issues: [open tasks](https://github.com/besmabakirci1/eee309-fourier-audio-compression/issues) ·
+smaller checks and finished items: [Team TODO](#team-todo).
 
 ---
 
@@ -91,30 +142,17 @@ SNR curve for all fractions: [plot](results/figures/demo/SYNTHETIC_snr_vs_fracti
 
 <sub>Recorded from `showcase/index.html` (tab ② *Explore in 3D*, speech, 5 % kept) with the data of run `20261208T051046Z-edb261`.</sub>
 
-There is **no hosted live demo** yet (the repository is private and has no
-GitHub Pages site), so the demo runs on your own computer – offline, no
-internet needed. Follow the [clean setup](#quick-start) once, then:
-
-```bash
-python run.py showcase
-```
-
-In the browser page that opens you can **drag the 3D plot to rotate it**, pick
-**Coefficients kept** (100 / 50 / 25 / 10 / 5 / 1 %), press **Play** and switch
-**Original ↔ Reconstructed** while the sound is playing (it continues from the
-same moment). Details: [Classroom demo and presentation](#classroom-demo-and-presentation).
+The live demo runs on your own computer, offline (there is no hosted version:
+the repository is private). After the [Quick start](#quick-start), run
+`python run.py showcase`, drag the 3D plot to rotate it, change **Coefficients
+kept** and switch **Original ↔ Reconstructed** while the sound plays. All
+controls: [Classroom demo and presentation](#classroom-demo-and-presentation).
 
 ---
 
 ## About the project
 
-**EEE309/EEE311 Signals and Systems — Group 13 · Project 13 — Compressing
-Sound by Throwing Away Fourier Coefficients.**
 Repository: <https://github.com/besmabakirci1/eee309-fourier-audio-compression> (private).
-
-**The idea in one question:** if we cut a recording into short pieces and, in
-every piece, keep only the strongest Fourier coefficients, how much data can we
-throw away — and when do people start to hear it?
 
 How it works: the sound is split into blocks of 1024 samples. For each block we
 compute the discrete Fourier transform (DFT), keep the K largest coefficients,
@@ -132,9 +170,8 @@ windows. This is the core idea behind MP3-style transform coding.
 | Speaker notes | [presentation/speaker_notes.md](presentation/speaker_notes.md) |
 | Listening-test guide | [listening_test/README.md](listening_test/README.md) |
 
-**Still open:** the real phone recordings and the blind listening test –
-see [Team TODO](#team-todo) → *Recordings* and *Listening experiment*. Until
-then every sound and number on this page is SYNTHETIC.
+Until our recordings exist ([#1](https://github.com/besmabakirci1/eee309-fourier-audio-compression/issues/1),
+[#2](https://github.com/besmabakirci1/eee309-fourier-audio-compression/issues/2)), every sound and number on this page is SYNTHETIC.
 
 ---
 
@@ -164,7 +201,7 @@ Finder and press Space, or run `afplay <file>`.
 > runs; they are **not** experimental results and must not appear in Section 4
 > of the report.
 
-Run the tests: `python -m pytest` (expected: `54 passed`).
+Run the tests: `python -m pytest` (expected: `57 passed`).
 
 All commands: `python run.py --help`.
 
@@ -176,6 +213,7 @@ All commands: `python run.py --help`.
 | `python run.py analyze --speech S.wav --music M.wav` | everything on our recordings |
 | `python run.py listening-test --speech S.wav --music M.wav` | coded clips + forms for the blind test |
 | `python run.py score --key KEY.csv --responses FORMS...` | scores the listening test |
+| `python run.py readme-video` | rebuilds the README's "Which clip is compressed?" MP4 from the committed quiz clips (macOS, uses `swift`) |
 
 ---
 
@@ -242,12 +280,14 @@ without it, the demo and the slides fall back to the synthetic data.
 
 ```
 eee309-fourier-audio-compression/
-├── README.md                      this page: overview, how to run, team task list
+├── README.md                      this page: experiment, team tasks, how to run
 ├── INSTRUCTIONS.md                the instructor's requirements with PDF page references
 ├── requirements.txt               Python packages to install
 ├── .gitignore                     files that stay on our own computers (course PDFs, recordings, answers)
 ├── run.py                         the ONE command to run: demo / analyze / showcase / listening-test / score
-├── docs/img/                      README images that are not experiment outputs (3D demo preview GIF)
+├── docs/
+│   ├── img/                       README images that are not experiment outputs (3D demo preview GIF)
+│   └── video/                     README A/B video (MP4) + JSON: run_id, clip SHA-256, timeline
 ├── course_materials/              instructor's ZIP and the three PDFs — local only, not on GitHub
 │   ├── original/                  untouched copy of the instructor's ZIP
 │   └── extracted/                 Group List, Project Proposals, Report Template PDFs
@@ -261,11 +301,13 @@ eee309-fourier-audio-compression/
 │   ├── experiment.py              runs all measurements, writes WAVs, figures, CSVs of one run
 │   ├── showcase.py                exports that same run's data for the live demo and the slides
 │   ├── readme_assets.py           README quiz clips (A/B) and spectrograms, cut from that same run
+│   ├── readme_video.py            README A/B video from those committed clips (no spectrogram, no answer)
+│   ├── encode_mp4.swift           MP4 encoder (H.264 + AAC) using macOS AVFoundation, no ffmpeg
 │   └── listening.py               makes blind-test clips/forms and scores the answers
 ├── tests/
 │   ├── test_codec.py              49 checks: lossless at 100 %, Parseval, silence, last block, overlap …
 │   ├── test_showcase.py           checks that the demo shows exactly the experiment's numbers and kept sets
-│   └── test_readme.py             checks that the README's clips, answer and SNR values match the committed run
+│   └── test_readme.py             checks that the README's clips, video, answers and SNR values match the committed run
 ├── showcase/                      live classroom demo (open index.html; works offline)
 │   ├── index.html, style.css      the page and its look
 │   ├── app.js                     buttons, audio A/B switching, block stepping
@@ -377,14 +419,16 @@ How to read the numbers:
 
 ## Team TODO
 
-Tick a box only when the "done when" check really holds. Owners: write your
-name next to a task when you take it — no one is assigned yet.
+Tick a box only when the "done when" check really holds. The five main tasks
+are GitHub issues ([#1](https://github.com/besmabakirci1/eee309-fourier-audio-compression/issues/1)–[#5](https://github.com/besmabakirci1/eee309-fourier-audio-compression/issues/5), table in [Pick a team task](#3-pick-a-team-task)):
+claim one by commenting on the issue. For the smaller items here, write your
+name next to the item. No one is assigned yet.
 
 ### Setup
 - [x] Local folder and Git repository with `.gitignore` (course PDFs, recordings, listener answers, `.venv/` kept local). *Done when:* `git status` is clean and `git check-ignore course_materials data/raw/x.wav` lists both.
 - [x] Private GitHub repo created and pushed: <https://github.com/besmabakirci1/eee309-fourier-audio-compression>. *Checked 2026-12-08:* `git ls-remote origin main` = `git rev-parse HEAD`; visibility is private.
 - [ ] Invite all group members as collaborators on GitHub. *Done when:* every member can open the repo. (2026-12-08: only the owner has access.)
-- [ ] Every member runs the Quick start on their own computer. *Done when:* each sees `54 passed` and the demo table.
+- [ ] Every member runs the Quick start on their own computer. *Done when:* each sees `57 passed` and the demo table.
 
 ### Course documents
 - [x] Instructor's ZIP copied to `course_materials/original/`, three PDFs extracted to `course_materials/extracted/` (originals in Downloads untouched).
@@ -403,25 +447,25 @@ name next to a task when you take it — no one is assigned yet.
 - [ ] Team code review: at least one EEE and one CompEng member read `src/codec.py` and agree with the definition of K and the cost model. *Done when:* reviewers' names are added here and any changes are committed.
 
 ### Tests
-- [x] Automated tests: 100 % kept = lossless (all framings, DFT and DCT), Parseval energy check, silent signal, incomplete last block and very short signals, overlap windows sum to one, overlap reduces blocking, cost model, listening scorer. *Result:* `54 passed` (2026-12-08; 49 codec + 1 showcase + 4 README tests).
+- [x] Automated tests: 100 % kept = lossless (all framings, DFT and DCT), Parseval energy check, silent signal, incomplete last block and very short signals, overlap windows sum to one, overlap reduces blocking, cost model, listening scorer. *Result:* `57 passed` (2026-12-08; 49 codec + 1 showcase + 7 README tests).
 - [ ] Hand check for the report: pick one block of a real recording, compute its energy and the discarded-coefficient energy by hand (or in a notebook) and compare with the CSV. *Done when:* the numbers are in report §3.4.
 
-### Recordings
-- [ ] Record speech (10–20 s) with a phone. *Output:* `data/raw/speech.wav` (+ original file). *Done when:* `afinfo data/raw/speech.wav` shows a WAV and it sounds clean.
-- [ ] Record music (10–20 s) with a phone. *Output:* `data/raw/music.wav`. *Done when:* as above.
-- [ ] Fill the recording table (phone, app, format, sampling rate, room, distance). *Output:* report §3.3.
-- [ ] Run `python run.py analyze --speech data/raw/speech.wav --music data/raw/music.wav`. *Output:* `results/*/real/`. *Done when:* `results/metrics/real/run_manifest.json` lists the SHA-256 of both recordings and all figures open.
+### Recordings ([#1](https://github.com/besmabakirci1/eee309-fourier-audio-compression/issues/1), [#2](https://github.com/besmabakirci1/eee309-fourier-audio-compression/issues/2): ready to start; [#3](https://github.com/besmabakirci1/eee309-fourier-audio-compression/issues/3) for the analysis run)
+- [ ] [#1](https://github.com/besmabakirci1/eee309-fourier-audio-compression/issues/1) Record speech (10–20 s) with a phone. *Output:* `data/raw/speech.wav` (+ original file). *Done when:* `afinfo data/raw/speech.wav` shows a WAV and it sounds clean.
+- [ ] [#2](https://github.com/besmabakirci1/eee309-fourier-audio-compression/issues/2) Record music (10–20 s) with a phone. *Output:* `data/raw/music.wav`. *Done when:* as above.
+- [ ] [#1](https://github.com/besmabakirci1/eee309-fourier-audio-compression/issues/1) [#2](https://github.com/besmabakirci1/eee309-fourier-audio-compression/issues/2) Fill the recording table (phone, app, format, sampling rate, room, distance): each recorder posts the details on their issue. *Output:* report §3.3.
+- [ ] [#3](https://github.com/besmabakirci1/eee309-fourier-audio-compression/issues/3) Run `python run.py analyze --speech data/raw/speech.wav --music data/raw/music.wav`. *Output:* `results/*/real/`. *Done when:* `results/metrics/real/run_manifest.json` lists the SHA-256 of both recordings and all figures open.
 
-### Listening experiment
+### Listening experiment ([#4](https://github.com/besmabakirci1/eee309-fourier-audio-compression/issues/4): waiting for [#1](https://github.com/besmabakirci1/eee309-fourier-audio-compression/issues/1) and [#2](https://github.com/besmabakirci1/eee309-fourier-audio-compression/issues/2); the rehearsal can start now)
 - [ ] Rehearse with the synthetic practice session (`python run.py listening-test`) and fix anything unclear in `listening_test/LISTENER_INSTRUCTIONS.md`.
 - [ ] Generate the real session from our recordings (`listening-test --speech … --music …`). *Output:* `listening_test/stimuli/<session>/`, key in `listening_test/private/`.
 - [ ] Run the test with real listeners (aim ≥ 8; same headphones; organiser not a listener; no names on forms). *Output:* `listening_test/responses/form_P*.csv`.
 - [ ] Score it (`python run.py score …`). *Output:* `results/metrics/listening_test/`. *Done when:* `thresholds.json` exists.
 - [ ] **Perceptible-distortion threshold** for speech and for music, with false-alarm rate. Open until real answers exist. *Done when:* values are in report §4.2.
 
-### Analysis
+### Analysis ([#3](https://github.com/besmabakirci1/eee309-fourier-audio-compression/issues/3): waiting for [#1](https://github.com/besmabakirci1/eee309-fourier-audio-compression/issues/1) and [#2](https://github.com/besmabakirci1/eee309-fourier-audio-compression/issues/2))
 - [ ] Compare speech vs music SNR curves from the **real** recordings and explain the difference.
-- [ ] Compare SNR with the listening threshold (does a given SNR predict audibility?).
+- [ ] Compare SNR with the listening threshold (does a given SNR predict audibility?). Needs [#4](https://github.com/besmabakirci1/eee309-fourier-audio-compression/issues/4) as well.
 - [ ] Blocking: describe what is heard and seen, and whether overlap is worth its data cost at equal kbit/s.
 - [ ] Optional: DFT vs DCT on real recordings.
 - [ ] Check any AI explanation of MP3 against a reliable source and cite it (Proposals p. 13).
@@ -430,17 +474,18 @@ name next to a task when you take it — no one is assigned yet.
 - [x] Live demo `python run.py showcase` (offline, Plotly bundled locally). *Checked 2026-12-07 in headless Chrome:* Speech/Music switch, all 6 fractions (12 WAVs load), readouts change with the fraction, Original ↔ Reconstructed switches at the same time point while playing, block view follows playback, highlighted kept coefficients = the coder's own kept set, 3D surface draws and keeps the camera when switching view, 2D spectrogram view, block-boundary A/B keeps time, SNR chart marks the selection and labels 100 % as lossless, no console errors. Automatic test: `tests/test_showcase.py`.
 - [x] 6-slide HTML deck `presentation/index.html`. *Checked in headless Chrome:* all slides and steps (hook reveal, 4-step method animation), all 8 sound buttons start and stop, demo link points to the local file, no console errors.
 - [x] `slides.pptx` built from the same data (passes the PPTX structure validator; all shapes inside the slide), `slides_backup.pdf` (6 pages), `speaker_notes.md`.
-- [ ] **README experiment:** someone other than the author opens the README on GitHub, plays Clip A and Clip B and the comparison links, and opens "Reveal the answer". *Done when:* it works for them without installing anything (see the note under the clip links on what GitHub does when a WAV link is clicked).
+- [ ] **README video (repo owner, GitHub web editor):** open README.md → Edit, delete the `<!-- README VIDEO: … -->` line under *1. Listen and guess*, drag `docs/video/which_clip_is_compressed.mp4` into that spot, wait until GitHub inserts a `https://github.com/user-attachments/assets/…` line, commit. *Done when:* the README shows a video player there that plays Clip A then Clip B with sound. Keep the WAV links. Rebuild with `python run.py readme-video` whenever the demo run changes (`tests/test_readme.py` fails until the video is rebuilt; then upload the new file).
+- [ ] **README experiment:** someone other than the author opens the README on GitHub, plays the video (once uploaded) or Clip A and Clip B and the comparison links, and opens "Reveal the answer" and the second guess. *Done when:* it works for them without installing anything.
 - [ ] **Listen to the sound through real speakers** (the automated checks were muted). *Do:* open the demo and the deck on the presenting laptop, press every sound button. *Done when:* every button is audible, at a sensible volume, and Original/Reconstructed sound equally loud.
 - [ ] **Projector check** in the classroom (or on an external screen at 1920×1080 and 1280×720): full screen (`F`), text readable from the back row, colours distinguishable. *Done when:* someone in the last row confirms.
 - [ ] **Open `slides.pptx` in PowerPoint** and check that the native charts on slides 2, 4 and 5 look right and the embedded audio plays (our preview tool could not draw PowerPoint charts). *Done when:* checked on the presenting computer.
-- [ ] After the recordings: `python run.py showcase --speech … --music …` then `sh presentation/tools/rebuild.sh`; the SYNTHETIC badge must disappear. Re-read the generated conclusions on slide 6 — they are rebuilt from the new numbers.
+- [ ] [#5](https://github.com/besmabakirci1/eee309-fourier-audio-compression/issues/5) After the recordings: `python run.py showcase --speech … --music …` then `sh presentation/tools/rebuild.sh`; the SYNTHETIC badge must disappear. Re-read the generated conclusions on slide 6 — they are rebuilt from the new numbers.
 - [ ] Rehearse once with a timer (target 5 min; the live demo is the part that runs long). Decide who presents which slide.
-- [ ] If the listening test is done before the talk: add its threshold to slide 6 (only then may the slides say when people hear the difference).
+- [ ] [#5](https://github.com/besmabakirci1/eee309-fourier-audio-compression/issues/5) If the listening test is done before the talk: add its threshold to slide 6 (only then may the slides say when people hear the difference).
 
-### Report and submission
+### Report and submission ([#5](https://github.com/besmabakirci1/eee309-fourier-audio-compression/issues/5) covers the real results: waiting for [#3](https://github.com/besmabakirci1/eee309-fourier-audio-compression/issues/3) and [#4](https://github.com/besmabakirci1/eee309-fourier-audio-compression/issues/4))
 - [ ] Move `report/report_draft.md` into the Word template; Calibri 11, A4, 10–15 pages; numbered and captioned figures/tables; equations with the equation editor.
-- [ ] Sections 4–5 with real results only (no SYNTHETIC numbers).
+- [ ] [#5](https://github.com/besmabakirci1/eee309-fourier-audio-compression/issues/5) Sections 4–5 with real results only (no SYNTHETIC numbers).
 - [ ] Section 6: a paragraph from every member, in their own words.
 - [ ] Section 7: honest division-of-work table.
 - [ ] Section 8: AI-use table (see "AI use" below), completed by the team.
@@ -460,7 +505,8 @@ What Claude did:
 * wrote the 49 tests in `tests/`, the listening-test guides and the report skeleton;
 * generated the synthetic demo signals and ran the demo and tests in a fresh virtual environment;
 * redesigned this README as a listening experiment (A/B clips, answer, comparisons, 3D preview) with `src/readme_assets.py` and `tests/test_readme.py` (2026-12-08);
-* built the live demo (`showcase/`), the HTML deck, the PPTX builder, the speaker notes and the PDF backup, and drove the demo and the deck in headless Chrome to check buttons, audio switching and charts (muted — not listened to).
+* built the live demo (`showcase/`), the HTML deck, the PPTX builder, the speaker notes and the PDF backup, and drove the demo and the deck in headless Chrome to check buttons, audio switching and charts (muted — not listened to);
+* reordered the top of this README for new team members (listen → reveal → second guess → pick a task), made the A/B video (`src/readme_video.py`, `src/encode_mp4.swift`) and created GitHub issues #1–#5 with deliverables and "done when" checks (2026-12-08). The video was checked by decoding it again (audio lines up with the WAVs sample-for-sample, same level, AAC error ≥ 55 dB below the signal) and by playing it in headless Chrome; whether GitHub plays it on the page is checked only after the manual upload.
 
 Checked automatically (by the tests and by Claude): lossless reconstruction at
 100 %, Parseval agreement in every no-overlap CSV row, output length, silent input,

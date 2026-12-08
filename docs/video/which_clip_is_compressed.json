@@ -1,0 +1,25 @@
+{
+  "video": "which_clip_is_compressed.mp4",
+  "sha256": "3a7c4615a5225dc13b12c8f0c84f73f79aee9031b8488f7044f7271f903647da",
+  "run_id": "20261208T051046Z-edb261",
+  "title": "Which clip is compressed?",
+  "source_clips_sha256": {
+    "listen/demo/clip_A.wav": "f57a375bc4aeb367fbfccb90c7e19ecbd95b6c290820cb72ed8c088365cbd0ce",
+    "listen/demo/clip_B.wav": "49d704586ef92ac990eb3368d32e61a59aa4549115c62a6b658c889cc2041922"
+  },
+  "timeline_s": {
+    "clip_A_start": 0.6,
+    "clip_B_start": 5.108,
+    "clip_length": 3.008,
+    "total": 10.616
+  },
+  "frames": 318,
+  "fps": 30,
+  "size": [
+    1280,
+    720
+  ],
+  "audio": "clips at 16000 Hz, no gain change, polyphase x3 to 48000 Hz, AAC 192 kbit/s mono",
+  "video_codec": "H.264 High, 1.5 Mbit/s, moov at start (AVFoundation, src/encode_mp4.swift)",
+  "shows": "neutral screen + progress line only; no spectrogram, keep rate or SNR"
+}
