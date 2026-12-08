@@ -7,7 +7,7 @@ Listen to both, then decide which one is compressed.
 
 🎧 **[Listen to Clip A](results/listen/demo/clip_A.wav)** &nbsp;·&nbsp; 🎧 **[Listen to Clip B](results/listen/demo/clip_B.wav)**
 
-<sub>Headphones help.</sub>
+<sub>Headphones help. GitHub has no built-in audio player: a link opens the file's GitHub page, and its download button saves the WAV (3 s, 94 KB), which then plays in any media player.</sub>
 
 <details>
 <summary><b>Reveal the answer</b></summary>
