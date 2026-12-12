@@ -145,22 +145,62 @@ definition.]
 ## 4 Experiments and Results
 
 ### 4.1 Experiment 1 — SNR against the fraction of coefficients kept
+
 Purpose: to compare how speech and music degrade as fewer coefficients are kept.
-[Figure: results/figures/real/REAL_snr_vs_fraction_speech_vs_music.png; table from
-results/metrics/real/snr_measurements.csv. One-sentence result.]
+
+Figure 1 (REAL_snr_vs_fraction_speech_vs_music.png) shows the SNR of both recordings for block coding without overlap.
+
+| Kept per block | Speech SNR (dB) | Music SNR (dB) | Difference (dB) |
+|---|---|---|---|
+| 1 % | 7.5 | 5.1 | 2.4 |
+| 2 % | 11.3 | 7.9 | 3.4 |
+| 5 % | 17.2 | 13.7 | 3.5 |
+| 10 % | 21.5 | 18.4 | 3.0 |
+| 20 % | 27.7 | 22.6 | 5.0 |
+| 25 % | 30.3 | 24.2 | 6.1 |
+| 30 % | 32.3 | 25.7 | 6.7 |
+| 50 % | 36.6 | 30.9 | 5.6 |
+| 75 % | 40.4 | 38.6 | 1.9 |
+
+For both signals the SNR rises as more coefficients are kept, and speech is higher than music at every tested fraction below 100 %. The gap is largest at 30 % (6.7 dB). A likely explanation is that in each block the energy of our speech recording is concentrated in fewer strong frequency components, while the music spreads it over more components, so more of it is lost when the small ones are discarded. This result applies to our two recordings and not to all speech and music. With 100 % of the coefficients kept, the SNR is about 311 dB for both, which is only numerical rounding error and confirms that the chain reconstructs the input.
 
 ### 4.2 Experiment 2 — Listening test
 Purpose: to find the fraction at which listeners start to hear a difference.
 [Table from results/metrics/listening_test/listening_scores.csv, false-alarm rate, threshold.]
 
 ### 4.3 Experiment 3 — Blocking artefacts and overlapping windows
+
 Purpose: to show blocking at block edges and how 50 % overlap reduces it.
-[Figure: REAL_speech_blocking_before_after.png; table from blocking_comparison.csv;
-SNR vs kbit/s figure for the data cost.]
+
+Figure 2 (REAL_speech_blocking_before_after.png) shows one block edge of the speech recording with 5 % of the coefficients kept. Without overlap the reconstructed waveform jumps suddenly at the edge and the error there exceeds 0.1 in amplitude. With 50 % overlap and sqrt-Hann windows the jump disappears and the reconstruction follows the original closely. The music recording is shown in REAL_music_blocking_before_after.png.
+
+| Signal (5 % kept) | Framing | SNR (dB) | Edge jump ratio | Coding cost (kbit/s) |
+|---|---|---|---|---|
+| Speech | no overlap | 17.2 | 14.46 | 50.5 |
+| Speech | 50 % overlap | 18.9 | 1.01 | 100.9 |
+| Music | no overlap | 13.7 | 8.88 | 46.3 |
+| Music | 50 % overlap | 15.3 | 1.02 | 92.0 |
+
+In the listening check the speech at 5 % without overlap was very clear, while a crackling noise could be heard in the compressed music. With 50 % overlap the crackling in the music was reduced and it sounded better, while the speech sounded about the same with and without overlap.
+
+At the same fraction, overlap raises the SNR by about 1.5 to 1.7 dB and brings the edge jump ratio close to 1, but it roughly doubles the bit rate. At a similar bit rate, coding without overlap and keeping 10 % gives a higher SNR than overlap with 5 %: 21.5 dB against 18.9 dB for speech (about 100 kbit/s), and 18.4 dB against 15.3 dB for music (about 92 kbit/s). In terms of SNR, the extra kbit/s are therefore not worth it at low and medium bit rates (Figure 3, REAL_snr_vs_bitrate_overlap_cost.png). For speech, overlap only gives a higher SNR above roughly 500 to 600 kbit/s. SNR does not measure how annoying clicks at block edges sound, so overlap may still be preferred for listening.
 
 ### 4.4 Experiment 4 — Storage cost
+
 Purpose: to relate the kept fraction to the real number of bits.
-[Table from wav_files_vs_coding_cost.csv: coding bits vs PCM bits vs WAV file size.]
+
+Coding without overlap, compared with 16-bit mono PCM:
+
+| Kept per block | Speech (bits) | Speech ratio | Music (bits) | Music ratio |
+|---|---|---|---|---|
+| PCM (original) | 10 829 824 | 1 | 11 714 560 | 1 |
+| 2 % | 281 462 | 38.5 : 1 | 305 834 | 38.3 : 1 |
+| 5 % | 711 606 | 15.2 : 1 | 768 560 | 15.2 : 1 |
+| 10 % | 1 414 200 | 7.7 : 1 | 1 529 144 | 7.7 : 1 |
+| 20 % | 2 853 570 | 3.8 : 1 | 3 087 422 | 3.8 : 1 |
+| 50 % | 7 103 330 | 1.5 : 1 | 7 683 662 | 1.5 : 1 |
+
+The compression ratio is much smaller than the fraction of coefficients suggests (keeping 10 % gives about 7.7 : 1, not 10 : 1), because the position of every kept coefficient must also be stored and the values use 16 bits for each real and imaginary part. When all coefficients are kept, the coded data is larger than the PCM original. The exported WAV files all have the same size for a given recording, because they are saved as ordinary 16-bit PCM for listening. These bit counts assume no quantisation loss in the values, as noted in Section 3.2.
 
 ### 4.5 Experiment 5 (optional) — DFT versus DCT
 [REAL_OPTIONAL_dft_vs_dct.png.]
@@ -191,6 +231,7 @@ Table — Division of work. [Fill in honestly; every member in several rows.]
 | Tool | What we used it for | How we checked the result |
 |---|---|---|
 | Claude (Anthropic), via Claude Code | Set up the repository; drafted the Python code, tests, README, INSTRUCTIONS and this report skeleton | [Team: describe how you reviewed the code, re-ran the tests, checked Parseval and SNR by hand] |
+| Claude (Anthropic), chat | Drafted the text of Sections 4.1, 4.3 and 4.4 from our results | [Team: describe how you checked the numbers against the CSV files] |
 | [ ] | [e.g. explanation of MP3] | [compared with reference [ ]] |
 
 ## 9 Conclusion
