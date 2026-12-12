@@ -454,7 +454,7 @@ name next to the item. No one is assigned yet.
 - [ ] [#1](https://github.com/besmabakirci1/eee309-fourier-audio-compression/issues/1) Record speech (10–20 s) with a phone. *Output:* `data/raw/speech.wav` (+ original file). *Done when:* `afinfo data/raw/speech.wav` shows a WAV and it sounds clean.
 - [ ] [#2](https://github.com/besmabakirci1/eee309-fourier-audio-compression/issues/2) Record music (10–20 s) with a phone. *Output:* `data/raw/music.wav`. *Done when:* as above.
 - [ ] [#1](https://github.com/besmabakirci1/eee309-fourier-audio-compression/issues/1) [#2](https://github.com/besmabakirci1/eee309-fourier-audio-compression/issues/2) Fill the recording table (phone, app, format, sampling rate, room, distance): each recorder posts the details on their issue. *Output:* report §3.3.
-- [ ] [#3](https://github.com/besmabakirci1/eee309-fourier-audio-compression/issues/3) Run `python run.py analyze --speech data/raw/speech.wav --music data/raw/music.wav`. *Output:* `results/*/real/`. *Done when:* `results/metrics/real/run_manifest.json` lists the SHA-256 of both recordings and all figures open.
+- [x] [#3](https://github.com/besmabakirci1/eee309-fourier-audio-compression/issues/3) Run `python run.py analyze --speech data/raw/speech.wav --music data/raw/music.wav`. *Output:* `results/*/real/`. *Done when:* `results/metrics/real/run_manifest.json` lists the SHA-256 of both recordings and all figures open.
 
 ### Listening experiment ([#4](https://github.com/besmabakirci1/eee309-fourier-audio-compression/issues/4): waiting for [#1](https://github.com/besmabakirci1/eee309-fourier-audio-compression/issues/1) and [#2](https://github.com/besmabakirci1/eee309-fourier-audio-compression/issues/2); the rehearsal can start now)
 - [ ] Rehearse with the synthetic practice session (`python run.py listening-test`) and fix anything unclear in `listening_test/LISTENER_INSTRUCTIONS.md`.
@@ -464,9 +464,9 @@ name next to the item. No one is assigned yet.
 - [ ] **Perceptible-distortion threshold** for speech and for music, with false-alarm rate. Open until real answers exist. *Done when:* values are in report §4.2.
 
 ### Analysis ([#3](https://github.com/besmabakirci1/eee309-fourier-audio-compression/issues/3): waiting for [#1](https://github.com/besmabakirci1/eee309-fourier-audio-compression/issues/1) and [#2](https://github.com/besmabakirci1/eee309-fourier-audio-compression/issues/2))
-- [ ] Compare speech vs music SNR curves from the **real** recordings and explain the difference.
+- [x] Compare speech vs music SNR curves from the **real** recordings and explain the difference.
 - [ ] Compare SNR with the listening threshold (does a given SNR predict audibility?). Needs [#4](https://github.com/besmabakirci1/eee309-fourier-audio-compression/issues/4) as well.
-- [ ] Blocking: describe what is heard and seen, and whether overlap is worth its data cost at equal kbit/s.
+- [x] Blocking: describe what is heard and seen, and whether overlap is worth its data cost at equal kbit/s.
 - [ ] Optional: DFT vs DCT on real recordings.
 - [ ] Check any AI explanation of MP3 against a reliable source and cite it (Proposals p. 13).
 
