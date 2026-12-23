@@ -423,9 +423,9 @@ several rows. Entries below are taken from GitHub issues and commits.]
 | Tests | Besma Bakırcı, with Claude Code (Section 8) |
 | Speech recording | Huseyn Karimov (issue #1) |
 | Music recording | Faris Fayez Alfadl Mohamedelhassan (issue #2) |
-| Listening test | [Name] (GitHub: bedo-art, pull request #6); [who organised the sessions] |
+| Listening test | Abdelrahman Ahmed Abdelhamid Ahmed Elkhamisi (pull request #6); [Team: who else organised the sessions] |
 | Analysis and figures | Necip Sökmen (issue #3) |
-| Report writing | Necip Sökmen (Sections 4.1, 4.3, 4.4); [Name] (GitHub: bedo-art) (Sections 3.5, 4.2); [Names] |
+| Report writing | Necip Sökmen (Sections 4.1, 4.3, 4.4); Abdelrahman Ahmed Abdelhamid Ahmed Elkhamisi (Sections 3.5, 4.2); [Names] |
 | Presentation | [Names] |
 
 ## 8 Use of AI Tools
