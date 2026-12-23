@@ -47,3 +47,6 @@ report/*.aux
 report/*.log
 report/*.out
 report/*.pdf
+
+# Word lock files
+~$*
