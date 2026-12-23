@@ -416,14 +416,14 @@ Table 8 — Division of work.
 
 | Task | Main contributors |
 |---|---|
-| Theory (Section 2) | Besma Bakırcı, with Claude Code (Section 8) |
-| Coding/decoding chain and tests | Besma Bakırcı, with Claude Code (Section 8) |
+| Theory (Section 2) | Besma Bakırcı |
+| Coding/decoding chain and tests | Besma Bakırcı |
 | Speech recording | Huseyn Karimov |
 | Music recording | Faris Fayez Alfadl Mohamedelhassan |
 | Analysis and figures | Necip Sökmen |
 | Listening test | Abdelrahman Ahmed Abdelhamid Ahmed Elkhamisi |
-| Report writing | Necip Sökmen (Sections 4.1, 4.3, 4.4); Abdelrahman Ahmed Abdelhamid Ahmed Elkhamisi (Sections 3.5, 4.2); Besma Bakırcı, with Claude Code (other sections) |
-| Presentation and live demo | Besma Bakırcı, with Claude Code (Section 8) |
+| Report writing | Necip Sökmen (Sections 4.1, 4.3, 4.4); Abdelrahman Ahmed Abdelhamid Ahmed Elkhamisi (Sections 3.5, 4.2); Besma Bakırcı (other sections) |
+| Presentation and live demo | Besma Bakırcı |
 
 ## 8 Use of AI Tools
 
