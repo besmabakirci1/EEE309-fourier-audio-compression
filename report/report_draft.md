@@ -429,7 +429,7 @@ listeners, uncontrolled headphones and rooms, nine quickly completed forms
 
 **Faris Fayez Alfadl Mohamedelhassan** (EEE): [3–5 sentences in your own words.]
 
-**Huseyn Karimov** (EEE): This project's goal was to record, decompose and analyze the recorded sound and music. The main part was dividing signal into parts and computing discrete Fourier transform of each one. Doing all steps mentioned before taught us how to work with real life signals and how to apply theoretical knowledge into practice. Another important lesson was using different software tools to accomplish our goals.
+**Huseyn Karimov** (EEE):
 
 **Necip Sökmen** (EEE): [3–5 sentences in your own words.]
 
