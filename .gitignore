@@ -15,9 +15,11 @@ listening_test/private/
 listening_test/stimuli/
 
 # --- Results produced from REAL recordings / real listeners stay local until the team decides ---
-results/*/real/
+results/audio/real/
+results/listen/real/
 results/metrics/listening_test/
-showcase/data/real/
+# results/figures/real, results/metrics/real and showcase/data/real are shared:
+# the report figures and the slides/demo are built from them (recordings are in data/raw/).
 
 # --- Node (only needed to rebuild slides.pptx) ---
 node_modules/

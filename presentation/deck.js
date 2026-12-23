@@ -159,7 +159,7 @@
     $("hook-answer").textContent = "Answer: " + S.hookAnswer;
     $("c1").textContent = S.conclusions[0];
     $("c2").textContent = S.conclusions[1];
-    $("c3").textContent = "Limitation: " + S.limitation;
+    $("c3").textContent = S.card3;
     bindAudio();
     if (PRINT) {
       document.body.classList.add("print");

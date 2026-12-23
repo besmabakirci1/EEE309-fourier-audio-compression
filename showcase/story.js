@@ -41,6 +41,15 @@
     };
   }
 
+  function listeningText(L) {
+    function frac(a) { return a[0] + " of " + a[1]; }
+    return "Listening test (" + L.listeners + " listeners): at least half heard a difference up to " +
+      pct(L.speech.threshold_fraction) + " kept for speech but only up to " +
+      pct(L.music.threshold_fraction) + " for music, although speech had the higher SNR. " +
+      "False alarms on hidden originals: " + frac(L.speech.false_alarms) + " (speech), " +
+      frac(L.music.false_alarms) + " (music). Small test, our two recordings only.";
+  }
+
   function build(data) {
     var s = data.signals.speech, m = data.signals.music;
     var key = "0.1", ss = s.stops[key], ms = m.stops[key];
@@ -66,6 +75,10 @@
           bs.costX.toFixed(1) + "× the bits."
       ],
       limitation: "No listening test has been run yet, so these numbers say how much energy " +
+        "was lost, not when people start to hear it." +
+        (synthetic ? " All numbers come from " + source + "." : ""),
+      card3: data.listening ? listeningText(data.listening) :
+        "Limitation: No listening test has been run yet, so these numbers say how much energy " +
         "was lost, not when people start to hear it." +
         (synthetic ? " All numbers come from " + source + "." : ""),
       resultsCaption: "SNR of the reconstruction against the fraction of DFT coefficients kept " +

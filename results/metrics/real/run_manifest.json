@@ -1,0 +1,145 @@
+{
+  "run_id": "20261223T184342Z-e888dc",
+  "data": "REAL",
+  "note": "Real recordings (inputs listed in run_manifest.json)",
+  "created_utc": "2026-12-23T18:43:46+00:00",
+  "git_commit": "2e66107",
+  "python": "3.15.2",
+  "numpy": "2.5.5",
+  "block_length": 1024,
+  "fractions": [
+    0.01,
+    0.02,
+    0.05,
+    0.1,
+    0.2,
+    0.25,
+    0.3,
+    0.5,
+    0.75,
+    1.0
+  ],
+  "audio_fractions": [
+    0.02,
+    0.05,
+    0.1,
+    0.2,
+    0.5
+  ],
+  "blocking_fraction": 0.05,
+  "value_bits": 16,
+  "definition_of_K": "coefficients kept per 1024-sample block out of 1024; a DFT conjugate pair counts 2, DC and Nyquist count 1",
+  "inputs": {
+    "speech": {
+      "file": "speech.wav",
+      "sha256": "864dc4997d22d2a7ef65a2fc612a9a1d35d66b8c24233fdf95af88206bac07dc",
+      "fs_hz": 48000,
+      "start_s": 0.0,
+      "duration_s": 14.101
+    },
+    "music": {
+      "file": "music.wav",
+      "sha256": "b4b81336f1cf218317e8b238cd24b84594be2ba510d58267ec208ca0804dbbcf",
+      "fs_hz": 44100,
+      "start_s": 0.0,
+      "duration_s": 16.602
+    }
+  },
+  "readme": {
+    "run_id": "20261223T184342Z-e888dc",
+    "quiz": {
+      "signal": "speech",
+      "compressed_clip": "B",
+      "original_clip": "A",
+      "excerpt_start_s": 5.2907,
+      "excerpt_end_s": 8.2987,
+      "blocks": [
+        248,
+        389
+      ],
+      "requested_fraction": 0.05,
+      "excerpt_kept_coeffs": 7150,
+      "excerpt_total_coeffs": 144384,
+      "excerpt_actual_fraction": 0.049521,
+      "excerpt_snr_db": 16.7008,
+      "whole_signal_actual_fraction": 0.04945,
+      "whole_signal_snr_db": 17.2021,
+      "clipped_samples": {
+        "A": 0,
+        "B": 0
+      },
+      "scale": "same fixed scale for both clips (16-bit PCM of the float signal, no normalisation); identical 10 ms fade in/out on both"
+    },
+    "compare": {
+      "speech": {
+        "figure": "REAL_speech_spectrogram_keep_levels.png",
+        "excerpt_s": [
+          5.2907,
+          8.2987
+        ]
+      },
+      "music": {
+        "figure": "REAL_music_spectrogram_keep_levels.png",
+        "excerpt_s": [
+          9.0093,
+          12.0047
+        ]
+      }
+    }
+  },
+  "outputs": {
+    "audio/real/REAL_music_BLOCKING_after_overlap_keep005p0pct.wav": "adcdf361410d03c52c3068b1e913e976dfc9a3cc94bfcbe86c44c660c486bf13",
+    "audio/real/REAL_music_BLOCKING_before_rect_keep005p0pct.wav": "2c64aeae9c6de9095dfcd79af09423b4a9fc74bbb01e1edfe32308f1930930eb",
+    "audio/real/REAL_music_OPTIONAL_dct_rect_keep010p0pct.wav": "33b9b0e815d1697707080de783a1cce84b078256b96ce338958bc184e96921d0",
+    "audio/real/REAL_music_dft_rect_keep002p0pct.wav": "af1568e0d78e10f0f34a46c1318eb0132b6f587eee7e32e18690c0970730ff6a",
+    "audio/real/REAL_music_dft_rect_keep005p0pct.wav": "2c64aeae9c6de9095dfcd79af09423b4a9fc74bbb01e1edfe32308f1930930eb",
+    "audio/real/REAL_music_dft_rect_keep010p0pct.wav": "f37a2b751ef9daaa572e334259d28d096ed17af646a9874c9e1978f285df1e51",
+    "audio/real/REAL_music_dft_rect_keep020p0pct.wav": "8939c9aac1c43d23470e890acca650bab4b94eb5a8bbd0061b267a2c79af6dd5",
+    "audio/real/REAL_music_dft_rect_keep050p0pct.wav": "b611337f7ed89af0521c0b08a4bffce98fd3e8a435a7766375dde38142d65895",
+    "audio/real/REAL_music_original.wav": "9d2bcacd5853f3a6f247887184a0f665262da75d64e66b8b3999b21a691e5398",
+    "audio/real/REAL_speech_BLOCKING_after_overlap_keep005p0pct.wav": "9f2b0c5561007c91915d15114ea2773024b904abc3ed121810339c5e30e438e6",
+    "audio/real/REAL_speech_BLOCKING_before_rect_keep005p0pct.wav": "2c7960cd431a69a9249b39355a43c189d2aec7d42ec2513c0d61f94b296753db",
+    "audio/real/REAL_speech_OPTIONAL_dct_rect_keep010p0pct.wav": "eb891714f2e0c16a2d816b484e2366d1dbd8aeb228a45cdfdb91ff5c04833cb0",
+    "audio/real/REAL_speech_dft_rect_keep002p0pct.wav": "1b129fc06223829d1a4a98b360a50f35c68d38e1abfed908f746f05040ae37ee",
+    "audio/real/REAL_speech_dft_rect_keep005p0pct.wav": "2c7960cd431a69a9249b39355a43c189d2aec7d42ec2513c0d61f94b296753db",
+    "audio/real/REAL_speech_dft_rect_keep010p0pct.wav": "f87754e327c5dd818c8353b1f99adc2260afcd2f40c3d5f5c3c4ef0c463a736f",
+    "audio/real/REAL_speech_dft_rect_keep020p0pct.wav": "f8b7b6abf8e198c78a4ec1b872a079011401d3f8010bbdc0f3fb223c93da2f18",
+    "audio/real/REAL_speech_dft_rect_keep050p0pct.wav": "7ba9bd9c1045d55c07895679c159f9c9cef2065e485e64f5900496c2799dcbeb",
+    "audio/real/REAL_speech_original.wav": "a6a0b159bb465b8af25bd6bb86d77ca777130028a141f3b38e81e9a42aed2e19",
+    "figures/real/REAL_OPTIONAL_dft_vs_dct.png": "6278bfcce219ea609bf4bb3ac4ce3842eee86e11a31e659c0def4d644e3bfbab",
+    "figures/real/REAL_music_blocking_before_after.png": "62c81a024dd59a65d5d629ffbff967605430862175a2e7f3e4195a46db9d7cf1",
+    "figures/real/REAL_music_spectrogram_keep_levels.png": "054b8f4332e9a4277213cd87c15b529471d2c362701d57637329402c441aa03b",
+    "figures/real/REAL_snr_vs_bitrate_overlap_cost.png": "e0ab0b583b07d3fd8a2f94790813fb196abfcd9b7f7b10cbad78b64201c1407e",
+    "figures/real/REAL_snr_vs_fraction_speech_vs_music.png": "def72e05672b0324da42bfff4b923b2975678ab6e1ab647bf8d639c783170d3a",
+    "figures/real/REAL_speech_blocking_before_after.png": "d3c5c7fe2102fcc8d8006673bb4caf9b2de9919789d9527d41d5369a7d8d45a2",
+    "figures/real/REAL_speech_spectrogram_keep_levels.png": "f801a0ef33fe2f80b600ef1f3b1301036095d6d5c3603a0e9f3a9b11a12dd7ee",
+    "metrics/real/blocking_comparison.csv": "ae555f947ed711bc77403d5b615a808891b246c13ccbe34cae056993407cbb82",
+    "metrics/real/snr_measurements.csv": "8de052e431ad1e067a37756869f458969916212f65ce649ce0db29e9dd9d1220",
+    "metrics/real/wav_files_vs_coding_cost.csv": "fa15ab15b1234d5ccdf98b5cb5959f20cdad4c5474f15fc06a02684e40af5819",
+    "listen/real/clip_A.wav": "bf6bac1c15091c449ac224744b6d5eacc3497311ebe85590c09958108d7c0411",
+    "listen/real/clip_B.wav": "2ddf33bc42bc9922943628d134fcb7a37c4c820947cde193744c9eef6cda277a",
+    "listen/real/spectra.png": "dd9f6520f169ef66037d39147f05d45b68f545f9463b6d4c4f0f94110a2019b3"
+  },
+  "showcase_outputs": {
+    "showcase/data/real/audio/REAL_music_BLOCKING_rect_keep005p0pct.wav": "2c64aeae9c6de9095dfcd79af09423b4a9fc74bbb01e1edfe32308f1930930eb",
+    "showcase/data/real/audio/REAL_music_BLOCKING_sqrthann50_keep005p0pct.wav": "adcdf361410d03c52c3068b1e913e976dfc9a3cc94bfcbe86c44c660c486bf13",
+    "showcase/data/real/audio/REAL_music_dft_rect_keep001p0pct.wav": "78cfce5e75856da601dc454c4e7b8f28cdc6d2b98facb7dc43417acbcbaab48d",
+    "showcase/data/real/audio/REAL_music_dft_rect_keep005p0pct.wav": "2c64aeae9c6de9095dfcd79af09423b4a9fc74bbb01e1edfe32308f1930930eb",
+    "showcase/data/real/audio/REAL_music_dft_rect_keep010p0pct.wav": "f37a2b751ef9daaa572e334259d28d096ed17af646a9874c9e1978f285df1e51",
+    "showcase/data/real/audio/REAL_music_dft_rect_keep025p0pct.wav": "55e21781eb71bf73d0eb1977e212c34452fc8901ba461cf9915738d0aa163b1f",
+    "showcase/data/real/audio/REAL_music_dft_rect_keep050p0pct.wav": "b611337f7ed89af0521c0b08a4bffce98fd3e8a435a7766375dde38142d65895",
+    "showcase/data/real/audio/REAL_music_dft_rect_keep100p0pct.wav": "9d2bcacd5853f3a6f247887184a0f665262da75d64e66b8b3999b21a691e5398",
+    "showcase/data/real/audio/REAL_music_original.wav": "9d2bcacd5853f3a6f247887184a0f665262da75d64e66b8b3999b21a691e5398",
+    "showcase/data/real/audio/REAL_speech_BLOCKING_rect_keep005p0pct.wav": "2c7960cd431a69a9249b39355a43c189d2aec7d42ec2513c0d61f94b296753db",
+    "showcase/data/real/audio/REAL_speech_BLOCKING_sqrthann50_keep005p0pct.wav": "9f2b0c5561007c91915d15114ea2773024b904abc3ed121810339c5e30e438e6",
+    "showcase/data/real/audio/REAL_speech_dft_rect_keep001p0pct.wav": "73db55d8df754cbe2c21d123ae28be886079c3d0500256ff815483545f52b32c",
+    "showcase/data/real/audio/REAL_speech_dft_rect_keep005p0pct.wav": "2c7960cd431a69a9249b39355a43c189d2aec7d42ec2513c0d61f94b296753db",
+    "showcase/data/real/audio/REAL_speech_dft_rect_keep010p0pct.wav": "f87754e327c5dd818c8353b1f99adc2260afcd2f40c3d5f5c3c4ef0c463a736f",
+    "showcase/data/real/audio/REAL_speech_dft_rect_keep025p0pct.wav": "1306f642d6d7b86f6e91217e3ec93bdc8c7aa8bbe3661fc11ee15a352d240a38",
+    "showcase/data/real/audio/REAL_speech_dft_rect_keep050p0pct.wav": "7ba9bd9c1045d55c07895679c159f9c9cef2065e485e64f5900496c2799dcbeb",
+    "showcase/data/real/audio/REAL_speech_dft_rect_keep100p0pct.wav": "cb3c010b5e9908fc33812ada809b14afb101b25d1b7a984d62036bb29fdad46c",
+    "showcase/data/real/audio/REAL_speech_original.wav": "a6a0b159bb465b8af25bd6bb86d77ca777130028a141f3b38e81e9a42aed2e19",
+    "showcase/data/real/data.js": "326c92ebeb28f5d474a61a99074bfa4dbd2fe0a26611d90243e1c319facbac0b",
+    "showcase/data/real/data.json": "149e273c2c0afe77211591737018ca633dd78aa520d15be855cc541f9a0a2886"
+  }
+}

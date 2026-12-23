@@ -1,0 +1,7 @@
+{
+  "source": "report/report_draft.md, Section 4.2 (12 answer forms P01-P12, all included)",
+  "listeners": 12,
+  "threshold_rule": "largest fraction kept at which at least half of the answers say 'different'",
+  "speech": {"threshold_fraction": 0.30, "different_at_threshold": [6, 12], "false_alarms": [3, 24]},
+  "music": {"threshold_fraction": 0.05, "different_at_threshold": [11, 12], "false_alarms": [2, 24]}
+}

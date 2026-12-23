@@ -259,14 +259,14 @@ const every = (arr, n) => arr.filter((_, i) => i % n === 0);
   pres.addSection({ title: "Conclusion" });
   const s = pres.addSlide({ masterName: "TITLE_ONLY", sectionTitle: "Conclusion" });
   s.addText("What the measurements support", { placeholder: "title" });
-  const items = [["1", S.conclusions[0], false], ["2", S.conclusions[1], false], ["!", "Limitation: " + S.limitation, true]];
+  const items = [["1", S.conclusions[0], false], ["2", S.conclusions[1], false], ["!", S.card3, true]];
   items.forEach(([n, txt, lim], i) => {
     const x = 0.6 + i * 4.1;
     s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y: 1.4, w: 3.85, h: 4.3, rectRadius: 0.12,
       fill: { color: lim ? "FFFFFF" : HEX.soft }, line: lim ? { color: HEX.ink, width: 2, dashType: "dash" } : { color: HEX.soft },
       objectName: `Card ${n}` });
     s.addText(n, { x: x + 0.3, y: 1.55, w: 1, h: 0.9, fontSize: 48, bold: true, color: HEX.ink, isTextBox: true, margin: 0 });
-    s.addText(txt, { x: x + 0.3, y: 2.5, w: 3.3, h: 3.05, fontSize: 17, color: HEX.ink, valign: "top", isTextBox: true, margin: 0 });
+    s.addText(txt, { x: x + 0.3, y: 2.5, w: 3.3, h: 3.05, fontSize: txt.length > 220 ? 14 : 17, color: HEX.ink, valign: "top", isTextBox: true, margin: 0 });
   });
   s.addText("Thank you — questions?", { x: 0.6, y: 6.0, w: 7, h: 0.6, fontSize: 28, bold: true, color: HEX.ink, isTextBox: true, margin: 0 });
   sourceBadge(s);

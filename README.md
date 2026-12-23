@@ -451,9 +451,9 @@ name next to the item. No one is assigned yet.
 - [ ] Hand check for the report: pick one block of a real recording, compute its energy and the discarded-coefficient energy by hand (or in a notebook) and compare with the CSV. *Done when:* the numbers are in report §3.4.
 
 ### Recordings ([#1](https://github.com/besmabakirci1/eee309-fourier-audio-compression/issues/1), [#2](https://github.com/besmabakirci1/eee309-fourier-audio-compression/issues/2): ready to start; [#3](https://github.com/besmabakirci1/eee309-fourier-audio-compression/issues/3) for the analysis run)
-- [ ] [#1](https://github.com/besmabakirci1/eee309-fourier-audio-compression/issues/1) Record speech (10–20 s) with a phone. *Output:* `data/raw/speech.wav` (+ original file). *Done when:* `afinfo data/raw/speech.wav` shows a WAV and it sounds clean.
-- [ ] [#2](https://github.com/besmabakirci1/eee309-fourier-audio-compression/issues/2) Record music (10–20 s) with a phone. *Output:* `data/raw/music.wav`. *Done when:* as above.
-- [ ] [#1](https://github.com/besmabakirci1/eee309-fourier-audio-compression/issues/1) [#2](https://github.com/besmabakirci1/eee309-fourier-audio-compression/issues/2) Fill the recording table (phone, app, format, sampling rate, room, distance): each recorder posts the details on their issue. *Output:* report §3.3.
+- [x] [#1](https://github.com/besmabakirci1/eee309-fourier-audio-compression/issues/1) Record speech (10–20 s) with a phone. *Output:* `data/raw/speech.wav` (+ original file). *Done when:* `afinfo data/raw/speech.wav` shows a WAV and it sounds clean.
+- [x] [#2](https://github.com/besmabakirci1/eee309-fourier-audio-compression/issues/2) Record music (10–20 s) with a phone. *Output:* `data/raw/music.wav`. *Done when:* as above.
+- [x] [#1](https://github.com/besmabakirci1/eee309-fourier-audio-compression/issues/1) [#2](https://github.com/besmabakirci1/eee309-fourier-audio-compression/issues/2) Fill the recording table (phone, app, format, sampling rate, room, distance): each recorder posts the details on their issue. *Output:* report §3.3.
 - [x] [#3](https://github.com/besmabakirci1/eee309-fourier-audio-compression/issues/3) Run `python run.py analyze --speech data/raw/speech.wav --music data/raw/music.wav`. *Output:* `results/*/real/`. *Done when:* `results/metrics/real/run_manifest.json` lists the SHA-256 of both recordings and all figures open.
 
 ### Listening experiment ([#4](https://github.com/besmabakirci1/eee309-fourier-audio-compression/issues/4): waiting for [#1](https://github.com/besmabakirci1/eee309-fourier-audio-compression/issues/1) and [#2](https://github.com/besmabakirci1/eee309-fourier-audio-compression/issues/2); the rehearsal can start now)
@@ -479,13 +479,13 @@ name next to the item. No one is assigned yet.
 - [ ] **Listen to the sound through real speakers** (the automated checks were muted). *Do:* open the demo and the deck on the presenting laptop, press every sound button. *Done when:* every button is audible, at a sensible volume, and Original/Reconstructed sound equally loud.
 - [ ] **Projector check** in the classroom (or on an external screen at 1920×1080 and 1280×720): full screen (`F`), text readable from the back row, colours distinguishable. *Done when:* someone in the last row confirms.
 - [ ] **Open `slides.pptx` in PowerPoint** and check that the native charts on slides 2, 4 and 5 look right and the embedded audio plays (our preview tool could not draw PowerPoint charts). *Done when:* checked on the presenting computer.
-- [ ] [#5](https://github.com/besmabakirci1/eee309-fourier-audio-compression/issues/5) After the recordings: `python run.py showcase --speech … --music …` then `sh presentation/tools/rebuild.sh`; the SYNTHETIC badge must disappear. Re-read the generated conclusions on slide 6 — they are rebuilt from the new numbers.
+- [x] [#5](https://github.com/besmabakirci1/eee309-fourier-audio-compression/issues/5) After the recordings: `python run.py showcase --speech … --music …` then `sh presentation/tools/rebuild.sh`; the SYNTHETIC badge must disappear. Re-read the generated conclusions on slide 6 — they are rebuilt from the new numbers.
 - [ ] Rehearse once with a timer (target 5 min; the live demo is the part that runs long). Decide who presents which slide.
-- [ ] [#5](https://github.com/besmabakirci1/eee309-fourier-audio-compression/issues/5) If the listening test is done before the talk: add its threshold to slide 6 (only then may the slides say when people hear the difference).
+- [x] [#5](https://github.com/besmabakirci1/eee309-fourier-audio-compression/issues/5) If the listening test is done before the talk: add its threshold to slide 6 (only then may the slides say when people hear the difference).
 
 ### Report and submission ([#5](https://github.com/besmabakirci1/eee309-fourier-audio-compression/issues/5) covers the real results: waiting for [#3](https://github.com/besmabakirci1/eee309-fourier-audio-compression/issues/3) and [#4](https://github.com/besmabakirci1/eee309-fourier-audio-compression/issues/4))
 - [ ] Move `report/report_draft.md` into the Word template; Calibri 11, A4, 10–15 pages; numbered and captioned figures/tables; equations with the equation editor.
-- [ ] [#5](https://github.com/besmabakirci1/eee309-fourier-audio-compression/issues/5) Sections 4–5 with real results only (no SYNTHETIC numbers).
+- [x] [#5](https://github.com/besmabakirci1/eee309-fourier-audio-compression/issues/5) Sections 4–5 with real results only (no SYNTHETIC numbers).
 - [ ] Section 6: a paragraph from every member, in their own words.
 - [ ] Section 7: honest division-of-work table.
 - [ ] Section 8: AI-use table (see "AI use" below), completed by the team.

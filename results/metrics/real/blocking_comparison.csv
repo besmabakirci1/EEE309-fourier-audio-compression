@@ -1,0 +1,7 @@
+run_id,data,signal,framing,requested_fraction_per_block,blocks,snr_db,edge_jump_ratio,coding_kbit_per_s
+20261223T184342Z-e888dc,REAL,speech,rect,0.05,661,17.2021,14.4589,50.464
+20261223T184342Z-e888dc,REAL,speech,sqrthann50,0.05,1323,18.9162,1.0069,100.899
+20261223T184342Z-e888dc,REAL,speech,hann50,0.05,1323,18.3753,1.4239,100.686
+20261223T184342Z-e888dc,REAL,music,rect,0.05,715,13.7453,8.8766,46.292
+20261223T184342Z-e888dc,REAL,music,sqrthann50,0.05,1431,15.2725,1.0209,92.002
+20261223T184342Z-e888dc,REAL,music,hann50,0.05,1431,14.8676,1.3763,92.135

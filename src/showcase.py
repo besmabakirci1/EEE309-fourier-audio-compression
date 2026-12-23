@@ -151,6 +151,11 @@ def export(signals: dict, store: dict, rows: list, blocking_rows: list, run_id: 
                                "x": _round(blocks[b]), "y": _round(y_block)}
         data["signals"][name] = sig
 
+    # ---- listening test result (real recordings only) ----------------------
+    summary = Path(__file__).resolve().parents[1] / "listening_test" / "results_summary.json"
+    if not synthetic and summary.exists():
+        data["listening"] = json.loads(summary.read_text())
+
     # ---- hook: original vs 10 % in random order (answer stored here) ------
     hook_sig = "music" if "music" in signals else next(iter(signals))
     pair = [("original", data["signals"][hook_sig]["original_audio"]),

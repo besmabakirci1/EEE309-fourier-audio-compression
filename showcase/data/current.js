@@ -1,1 +1,1 @@
-window.SHOWCASE_TAG = "demo";
+window.SHOWCASE_TAG = "real";
