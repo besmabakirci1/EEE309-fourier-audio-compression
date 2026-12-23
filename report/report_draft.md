@@ -9,11 +9,14 @@ NO number in Sections 4-5 may come from the SYNTHETIC demo: use only
 results/*/real/ produced from our own phone recordings and real listeners.
 -->
 
+OSTIM Technical University
+Faculty of Engineering
+Department of Electrical and Electronics Engineering & Department of Computer Engineering
+Signals and Systems — Term Project
+
 # Compressing Sound by Throwing Away Fourier Coefficients
 
-OSTIM Technical University · Faculty of Engineering
-Department of Electrical and Electronics Engineering & Department of Computer Engineering
-Signals and Systems — Term Project · **Project 13 of the Term Project Proposals**
+Project 13 of the Term Project Proposals
 
 | Team member | Student ID | Department | E-mail |
 |---|---|---|---|
@@ -83,28 +86,41 @@ The objectives of this project were:
 
 For a block x[n], n = 0,…,N−1 with N = 1024, the DFT is
 
-X[k] = Σ_{n=0}^{N−1} x[n] e^{−j2πkn/N},  k = 0,…,N−1, with bin frequency f_k = k f_s / N.
+$$ X[k]=\sum_{n=0}^{N-1} x[n]\,e^{-j2\pi kn/N},\qquad k=0,\dots,N-1 $$
 
+and coefficient k belongs to the frequency f_k = k·f_s/N, where f_s is the sampling rate.
 For real x[n], X[N−k] = X*[k]. X[0] (DC) and X[N/2] (Nyquist) are real. Only
 the N/2+1 = 513 values X[0..512] need to be computed (`numpy.fft.rfft`) [2].
 
 ### 2.2 Parseval's relation and the error
 
-Σ|x[n]|² = (1/N) Σ|X[k]|². If a set D of coefficients is set to zero, the
-time-domain error e = x − y has energy E_e = (1/N) Σ_{k∈D}|X[k]|². Keeping the
-largest |X[k]| therefore minimises the error energy for a given number of kept
+Parseval's relation for the DFT is
+
+$$ \sum_{n=0}^{N-1}|x[n]|^2=\frac{1}{N}\sum_{k=0}^{N-1}|X[k]|^2 $$
+
+If a set D of coefficients is set to zero and y is the reconstruction, the
+time-domain error e = x − y therefore has the energy
+
+$$ E_e=\sum_{n=0}^{N-1}|e[n]|^2=\frac{1}{N}\sum_{k\in D}|X[k]|^2 $$
+
+Keeping the largest |X[k]| therefore minimises the error energy for a given number of kept
 coefficients [2]. We use this relation to check our code (Section 3.4).
 
 ### 2.3 Signal-to-noise ratio
 
-SNR = 10 log10( Σ x[n]² / Σ (x[n] − y[n])² ) dB, computed over the whole recording.
+The signal-to-noise ratio is computed over the whole recording:
+
+$$ \mathrm{SNR}=10\log_{10}\frac{\sum_n x[n]^2}{\sum_n \left(x[n]-y[n]\right)^2}\ \mathrm{dB} $$
 
 ### 2.4 Blocking and overlapping windows
 
 Errors in neighbouring blocks are independent, so the reconstruction can jump
 at block edges ("blocking"). With 50 % overlap (hop N/2) and an analysis window
 w_a and synthesis window w_s whose product w_a·w_s = w_Hann satisfies
-Σ_m w_Hann[n − mN/2] = 1, overlap-add reconstructs the signal exactly when
+
+$$ \sum_{m} w_{\mathrm{Hann}}\left[n-m\frac{N}{2}\right]=1 $$
+
+overlap-add reconstructs the signal exactly when
 nothing is discarded, and the synthesis window fades the coding error at block
 edges. This "constant overlap-add" (COLA) condition and the use of a
 square-root window on both sides are explained in [3].
@@ -113,7 +129,8 @@ square-root window on both sides are explained in [3].
 
 The orthonormal DCT-II of a block is
 
-C[k] = α_k Σ_{n=0}^{N−1} x[n] cos( π(2n+1)k / (2N) ),  k = 0,…,N−1,
+$$ C[k]=\alpha_k\sum_{n=0}^{N-1} x[n]\cos\left(\frac{\pi(2n+1)k}{2N}\right),\qquad k=0,\dots,N-1 $$
+
 with α_0 = √(1/N) and α_k = √(2/N) for k ≥ 1 [4].
 
 Its N coefficients are real, so a kept coefficient needs one value instead of
@@ -131,11 +148,6 @@ block is concentrated in fewer coefficients [4].
 Figure 1 shows the coding chain.
 
 ![Figure 1 — The coding chain. The window and overlap-add steps are used only with 50 % overlap.](report/figures/coding_chain.png)
-
-WAV file → mono, scaled to [−1, 1] → blocks of N = 1024 samples (last block
-zero-padded) → (analysis window, overlap only) → DFT → keep the K largest
-coefficients, set the rest to zero → inverse DFT → (synthesis window and
-overlap-add, overlap only) → cut to the input length → WAV file and SNR.
 
 The chain is implemented in Python with NumPy (`numpy.fft.rfft`/`irfft`) and
 SciPy (`scipy.fft.dct`); the function `compress()` in `src/codec.py` is listed
