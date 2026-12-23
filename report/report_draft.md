@@ -15,12 +15,12 @@ Signals and Systems — Term Project · **Project 13 of the Term Project Proposa
 
 | Team member | Student ID | Department | E-mail |
 |---|---|---|---|
-| [Name Surname] | [ID] | [EEE/CompEng] | [e-mail] |
-| [Name Surname] | [ID] | [EEE/CompEng] | [e-mail] |
-| [Name Surname] | [ID] | [EEE/CompEng] | [e-mail] |
-| [Name Surname] | [ID] | [EEE/CompEng] | [e-mail] |
-| [Name Surname] | [ID] | [EEE/CompEng] | [e-mail] |
-| [Name Surname] | [ID] | [EEE/CompEng] | [e-mail] |
+| Faris Fayez Alfadl Mohamedelhassan | 210202876 | EEE | [e-mail] |
+| Huseyn Karimov | 240202603 | EEE | [e-mail] |
+| Necip Sökmen | 230202009 | EEE | [e-mail] |
+| Besma Bakırcı | 230201921 | CompEng | [e-mail] |
+| Abdelrahman Ahmed Abdelhamid Ahmed Elkhamisi | 200201863 | CompEng | [e-mail] |
+| Hakan Dündar | 230201038 | CompEng | [e-mail] |
 
 Instructor: Prof. Dr. Ismail Avcibas · Submission date: [DD Month YYYY]
 
@@ -34,12 +34,12 @@ responsibility for them.
 
 | Team member | Signature | Date |
 |---|---|---|
-| [Name Surname] | | |
-| [Name Surname] | | |
-| [Name Surname] | | |
-| [Name Surname] | | |
-| [Name Surname] | | |
-| [Name Surname] | | |
+| Faris Fayez Alfadl Mohamedelhassan | | |
+| Huseyn Karimov | | |
+| Necip Sökmen | | |
+| Besma Bakırcı | | |
+| Abdelrahman Ahmed Abdelhamid Ahmed Elkhamisi | | |
+| Hakan Dündar | | |
 
 ## Abstract
 
@@ -421,10 +421,10 @@ several rows. Entries below are taken from GitHub issues and commits.]
 | Task | Main contributors |
 |---|---|
 | Theory (Section 2) | [Names] |
-| Coding/decoding chain | [Name] (repository owner), with Claude Code (Section 8) |
-| Tests | [Name] (repository owner), with Claude Code (Section 8) |
-| Speech recording | Huseyn Kerimov (issue #1) |
-| Music recording | [Name] (GitHub: faris123456fayez-a11y, issue #2) |
+| Coding/decoding chain | Besma Bakırcı, with Claude Code (Section 8) |
+| Tests | Besma Bakırcı, with Claude Code (Section 8) |
+| Speech recording | Huseyn Karimov (issue #1) |
+| Music recording | Faris Fayez Alfadl Mohamedelhassan (issue #2) |
 | Listening test | [Name] (GitHub: bedo-art, pull request #6); [who organised the sessions] |
 | Analysis and figures | Necip Sökmen (issue #3) |
 | Report writing | Necip Sökmen (Sections 4.1, 4.3, 4.4); [Name] (GitHub: bedo-art) (Sections 3.5, 4.2); [Names] |
