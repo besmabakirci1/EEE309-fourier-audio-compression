@@ -450,7 +450,7 @@ Table 9 — Use of AI tools.
 | Tool | What we used it for | How we checked the result |
 |---|---|---|
 | Claude (Anthropic) | Code and tests: drafted the Python coder, the tests, the live demo and the slides | 57 automated tests pass, including the lossless and Parseval checks; one block was recomputed separately from the coder (Section 3.4) |
-| Claude (Anthropic) | Report text: drafted the Abstract and Sections 2–5 and 9 from our results, including the explanation of how MP3 differs from our coder | Necip Sökmen's run of the analysis on his own computer and a second run gave the same values in every table of Section 4 (Section 3.4); bibliographic details of all references were checked online, but the MP3 statements were not compared in detail with the full texts of [1] and [7] |
+| Claude (Anthropic) | Report text: drafted the Abstract and Sections 2–5 and 9 from our results, including the explanation of how MP3 differs from our coder | Necip Sökmen's run of the analysis on his own computer and a second run gave the same values in Tables 2, 5 and 6 (Section 3.4); bibliographic details of all references were checked online, but the MP3 statements were not compared in detail with the full texts of [1] and [7] |
 | Claude (Anthropic), ChatGPT (OpenAI) | Listening test: built the test page, combined the 12 answer forms and calculated the statistics | All 192 answers were recounted against the answer key, and the totals from both tools agreed |
 
 ## 9 Conclusion
