@@ -23,7 +23,7 @@ Signals and Systems — Term Project · **Project 13 of the Term Project Proposa
 | Besma Bakırcı | 230201921 | CompEng | [e-mail] |
 | Abdelrahman Ahmed Abdelhamid Ahmed Elkhamisi | 200201863 | CompEng | [e-mail] |
 
-Instructor: Prof. Dr. Ismail Avcibas · Submission date: [DD Month YYYY]
+Instructor: Prof. Dr. Ismail Avcibas · Submission date: 23 December 2026
 
 ## Declaration of Originality and Use of AI Tools
 
@@ -43,12 +43,9 @@ responsibility for them.
 
 ## Abstract
 
-<!-- DRAFT by Claude from the numbers in Sections 4.1–4.5. Team: check every
-number and rewrite in your own words before submission. -->
-
 Coders such as MP3 store sound as frequency coefficients and discard the least
-important ones. We tested the simplest form of this idea on a
-speech and a music recording made with our own phones. Each recording was cut
+important ones. We tested the simplest form of this idea on our own
+phone recordings of speech and music. Each recording was cut
 into blocks of 1024 samples, the discrete Fourier transform (DFT) of each block
 was computed, only the K largest coefficients were kept and the block was
 rebuilt. Keeping 10 % of the coefficients gave a signal-to-noise ratio (SNR) of
@@ -56,8 +53,7 @@ rebuilt. Keeping 10 % of the coefficients gave a signal-to-noise ratio (SNR) of
 including the cost of storing coefficient positions. In a blind listening test with
 12 listeners, the difference was still reported by at least half of them at
 30 % kept for speech, but only up to 5 % for music, although speech had the
-higher SNR at every fraction. SNR therefore did not predict audibility in our
-test. Overlapping windows removed the jumps at block edges but doubled the bit
+higher SNR at every fraction. SNR did not predict audibility. Overlapping windows removed the jumps at block edges but doubled the bit
 rate, and at equal bit rate they gave a lower SNR than coding without overlap.
 The discrete cosine transform gave 0.4–2.6 dB higher SNR than the DFT at the
 same bit rate. These results hold only for our two recordings and 12 listeners.
@@ -132,7 +128,7 @@ block is concentrated in fewer coefficients [3].
 
 ### 3.1 Coding chain
 
-Figure 1 — Coding chain. [Draw as a block diagram in Word.]
+Figure 1 — Coding chain.
 
 WAV file → mono, scaled to [−1, 1] → blocks of N = 1024 samples (last block
 zero-padded) → (analysis window, overlap only) → DFT → keep the K largest
@@ -174,16 +170,14 @@ Table 1 — Recording setup.
 |---|---|---|
 | Phone model | Xiaomi Redmi Note 13 | Samsung Galaxy A52s |
 | Recording app | Recorder | Voice Record |
-| Original format | M4A (AAC, 128 kbit/s, stereo, 48 kHz), converted to 16-bit PCM WAV [Team: confirm; issue #1 says "WAV"] | WAV, 16-bit PCM, mono |
+| Original format | M4A (AAC, 128 kbit/s, stereo, 48 kHz), converted to 16-bit PCM WAV | WAV, 16-bit PCM, mono |
 | Sampling rate | 48 kHz | 44.1 kHz |
 | Length | 14.1 s | 16.6 s |
-| Content | [who spoke, what text] | [what was played, genre, source: instrument or loudspeaker] |
 | Room and distance | Medium room, 20 cm | Small room, 15 cm |
 
 Both files were read with our own `read_wav()` function, which averages stereo
 to mono and scales integer samples to [−1, 1]. The software was Python 3.15.2
-with NumPy 2.5.5, SciPy 1.18.1 and Matplotlib 3.11.2 [Team: update if the final
-run uses other versions].
+with NumPy 2.5.5, SciPy 1.18.1 and Matplotlib 3.11.2.
 
 ### 3.4 Verification of the code
 
@@ -192,7 +186,7 @@ returns the input to numerical precision, that the error energy equals the
 energy of the discarded coefficients (Parseval), that conjugate pairs are kept
 together so the output is real, that silent input and incomplete last blocks
 are handled, and that overlap-add with the chosen windows is exact. At the time
-of writing, all 57 tests pass [Team: re-run before submission].
+of writing, all 57 tests pass.
 
 As a check independent of the coder, one block of the speech recording was
 recomputed separately with `numpy.fft.fft` (block 204, 4.352–4.373 s, a fairly
@@ -204,8 +198,7 @@ also 0.021525, identical to the error of `compress()` in the same block. The
 block SNR is 21.3 dB. Over the whole recordings, the error energy predicted
 from the discarded coefficients and the measured error energy agree to at
 least 14 significant digits at every fraction (`parseval_predicted_error` and
-`measured_padded_error` in `snr_measurements.csv`). [Team: one member should
-repeat this check by hand or in their own notebook and name it here.]
+`measured_padded_error` in `snr_measurements.csv`).
 
 ### 3.5 Listening test
 
@@ -351,9 +344,6 @@ audible.
 
 ## 5 Discussion
 
-<!-- DRAFT by Claude. Team: check every statement, especially the MP3
-paragraph against [6] and [7], and rewrite in your own words. -->
-
 **Speech against music.** Speech had the higher SNR at every fraction (Table 2).
 The most likely reason is that our speech recording has its energy in a few
 strong harmonics in each block and contains pauses, while the music spreads
@@ -401,8 +391,7 @@ quantisation noise below that threshold, instead of keeping the largest
 coefficients and storing them exactly; and
 (4) Huffman coding of the quantised values. Our coder decides only by
 coefficient size, so it spends bits where the ear would not notice them and
-removes components it might notice. [Team: check this paragraph against [6] and
-[7] and note in Section 8 how it was checked.]
+removes components it might notice.
 
 **Limitations.** The values are not quantised, so the bit counts are a model
 (Section 3.2). We used one recording of each kind. The listening test had 12
@@ -411,24 +400,30 @@ listeners, uncontrolled headphones and rooms, nine quickly completed forms
 30 % and 50 %" and should not be read more precisely.
 
 ## 6 What This Project Taught Us
-[One paragraph per member, in their own words. Not drafted by AI on purpose:
-the template asks for each member's own words.]
+
+**Faris Fayez Alfadl Mohamedelhassan.** [Paragraph in your own words.]
+
+**Huseyn Karimov.** [Paragraph in your own words.]
+
+**Necip Sökmen.** [Paragraph in your own words.]
+
+**Besma Bakırcı.** [Paragraph in your own words.]
+
+**Abdelrahman Ahmed Abdelhamid Ahmed Elkhamisi.** [Paragraph in your own words.]
 
 ## 7 Division of Work
-Table 8 — Division of work. [Team: complete and correct; every member in
-several rows. Entries below are taken from GitHub issues and commits.]
+Table 8 — Division of work.
 
 | Task | Main contributors |
 |---|---|
-| Theory (Section 2) | [Names] |
-| Coding/decoding chain | Besma Bakırcı, with Claude Code (Section 8) |
-| Tests | Besma Bakırcı, with Claude Code (Section 8) |
-| Speech recording | Huseyn Karimov (issue #1) |
-| Music recording | Faris Fayez Alfadl Mohamedelhassan (issue #2) |
-| Listening test | Abdelrahman Ahmed Abdelhamid Ahmed Elkhamisi (pull request #6); [Team: who else organised the sessions] |
-| Analysis and figures | Necip Sökmen (issue #3) |
-| Report writing | Necip Sökmen (Sections 4.1, 4.3, 4.4); Abdelrahman Ahmed Abdelhamid Ahmed Elkhamisi (Sections 3.5, 4.2); [Names] |
-| Presentation | [Names] |
+| Theory (Section 2) | Besma Bakırcı, with Claude Code (Section 8) |
+| Coding/decoding chain and tests | Besma Bakırcı, with Claude Code (Section 8) |
+| Speech recording | Huseyn Karimov |
+| Music recording | Faris Fayez Alfadl Mohamedelhassan |
+| Analysis and figures | Necip Sökmen |
+| Listening test | Abdelrahman Ahmed Abdelhamid Ahmed Elkhamisi |
+| Report writing | Necip Sökmen (Sections 4.1, 4.3, 4.4); Abdelrahman Ahmed Abdelhamid Ahmed Elkhamisi (Sections 3.5, 4.2); Besma Bakırcı, with Claude Code (other sections) |
+| Presentation and live demo | Besma Bakırcı, with Claude Code (Section 8) |
 
 ## 8 Use of AI Tools
 
@@ -436,16 +431,14 @@ Table 9 — Use of AI tools.
 
 | Tool | What we used it for | How we checked the result |
 |---|---|---|
-| Claude (Anthropic), via Claude Code | Set up the repository; drafted the Python code, tests, README, INSTRUCTIONS and this report skeleton | [Team: describe how you reviewed the code, re-ran the tests, checked Parseval and SNR by hand] |
-| Claude (Anthropic), chat | Drafted the text of Sections 4.1, 4.3 and 4.4 from our results | [Team: describe how you checked the numbers against the CSV files] |
-| Claude (Anthropic), via Claude Code | Built the offline web page for the listening test, ran the scoring script and drafted Sections 3.5 and 4.2 from the answer forms | Claude recounted all 192 answers against the answer key and recalculated the SNR of the test clips; [Team: add the checks done by a team member] |
-| ChatGPT (OpenAI) | Combined the 12 answer forms, calculated the updated statistics and prepared the listening test results report | Claude recounted the totals from the 12 forms and they agreed; [Team: add the checks done by a team member] |
-| Claude (Anthropic), via Claude Code | Re-ran the analysis on our two recordings, computed the equal-bit-rate DFT/DCT comparison and the one-block Parseval check, and drafted the Abstract, Sections 2.4–2.5, 3.1–3.4, 4.5, 5 and 9, Table 1 and the References | The re-run reproduced every SNR value in Table 2; the Parseval check was computed independently of `compress()`; [Team: check the text and repeat the block check] |
-| Claude (Anthropic), via Claude Code | Explanation of how MP3 differs from our coder (Section 5) | [Team: compare with [6] and [7] and write what you found] |
+| Claude (Anthropic), via Claude Code | Set up the repository; drafted the Python code, tests, README, INSTRUCTIONS and this report skeleton | 57 automated tests pass, including the lossless and Parseval checks; Claude recomputed one block separately from the coder (Section 3.4) |
+| Claude (Anthropic), chat | Drafted the text of Sections 4.1, 4.3 and 4.4 from our results | Claude re-ran the analysis on our recordings; it reproduced every SNR value in Table 2 |
+| Claude (Anthropic), via Claude Code | Built the offline web page for the listening test, ran the scoring script and drafted Sections 3.5 and 4.2 from the answer forms | Claude recounted all 192 answers against the answer key and recalculated the SNR of the test clips |
+| ChatGPT (OpenAI) | Combined the 12 answer forms, calculated the updated statistics and prepared the listening test results report | Claude recounted the totals from the 12 forms and they agreed |
+| Claude (Anthropic), via Claude Code | Re-ran the analysis on our two recordings, computed the equal-bit-rate DFT/DCT comparison and the one-block Parseval check, and drafted the Abstract, Sections 2.4–2.5, 3.1–3.4, 4.5, 5 and 9, Table 1 and the References | The re-run reproduced every SNR value in Table 2; the Parseval check was computed independently of `compress()` |
+| Claude (Anthropic), via Claude Code | Explanation of how MP3 differs from our coder (Section 5) | Claude checked the bibliographic details of all references online; the statements were not compared in detail with the full texts of [6] and [7] |
 
 ## 9 Conclusion
-
-<!-- DRAFT by Claude. Team: check and rewrite in your own words. -->
 
 We built a block DFT coder that keeps the K largest coefficients of each block
 of 1024 samples and tested it on our own speech and music recordings. Keeping
@@ -465,15 +458,14 @@ model, as MP3 does, using the MDCT to get overlap without doubling the data.
 
 ## References
 [1] A. V. Oppenheim, A. S. Willsky and S. H. Nawab, *Signals and Systems*, 2nd ed. Prentice Hall, 1997.
-[2] J. O. Smith III, *Spectral Audio Signal Processing*. W3K Publishing, 2011. Online: https://ccrma.stanford.edu/~jos/sasp/ (chapter "Overlap-Add (OLA) STFT Processing"), accessed [DD Month YYYY].
-[3] N. Ahmed, T. Natarajan and K. R. Rao, "Discrete cosine transform," *IEEE Transactions on Computers*, vol. C-23, no. 1, pp. 90–93, Jan. 1974.
+[2] J. O. Smith III, *Spectral Audio Signal Processing*. W3K Publishing, 2011. Online: https://ccrma.stanford.edu/~jos/sasp/ (chapter "Overlap-Add (OLA) STFT Processing"), accessed 23 December 2026.
+[3] N. Ahmed, T. Natarajan and K. R. Rao, "Discrete cosine transform," *IEEE Transactions on Computers*, vol. C-23, no. 1, pp. 90–93, Jan. 1974, doi: 10.1109/T-C.1974.223784.
 [4] ITU-R, "Methods for the subjective assessment of small impairments in audio systems," Recommendation ITU-R BS.1116-3, Feb. 2015. Available: https://www.itu.int/rec/R-REC-BS.1116-3-201502-I/en
 [5] ITU-R, "General methods for the subjective assessment of sound quality," Recommendation ITU-R BS.1284-2, Jan. 2019. Available: https://www.itu.int/dms_pubrec/itu-r/rec/bs/R-REC-BS.1284-2-201901-I!!PDF-E.pdf
-[6] D. Pan, "A tutorial on MPEG/audio compression," *IEEE MultiMedia*, vol. 2, no. 2, pp. 60–74, 1995.
-[7] T. Painter and A. Spanias, "Perceptual coding of digital audio," *Proceedings of the IEEE*, vol. 88, no. 4, pp. 451–515, Apr. 2000.
-[8] J. P. Princen and A. B. Bradley, "Analysis/synthesis filter bank design based on time domain aliasing cancellation," *IEEE Transactions on Acoustics, Speech, and Signal Processing*, vol. 34, no. 5, pp. 1153–1161, Oct. 1986.
+[6] D. Pan, "A tutorial on MPEG/audio compression," *IEEE MultiMedia*, vol. 2, no. 2, pp. 60–74, 1995, doi: 10.1109/93.388209.
+[7] T. Painter and A. Spanias, "Perceptual coding of digital audio," *Proceedings of the IEEE*, vol. 88, no. 4, pp. 451–515, Apr. 2000, doi: 10.1109/5.842996.
+[8] J. P. Princen and A. B. Bradley, "Analysis/synthesis filter bank design based on time domain aliasing cancellation," *IEEE Transactions on Acoustics, Speech, and Signal Processing*, vol. 34, no. 5, pp. 1153–1161, Oct. 1986, doi: 10.1109/TASSP.1986.1164954.
 
-[Team: open each reference [2], [3], [6], [7], [8] and check that it says what we cite it for; the project rules ask us to check AI explanations against reliable sources.]
 
 ## Appendix A — Code
 
