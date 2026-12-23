@@ -20,7 +20,6 @@ Signals and Systems — Term Project · **Project 13 of the Term Project Proposa
 | Necip Sökmen | 230202009 | EEE | [e-mail] |
 | Besma Bakırcı | 230201921 | CompEng | [e-mail] |
 | Abdelrahman Ahmed Abdelhamid Ahmed Elkhamisi | 200201863 | CompEng | [e-mail] |
-| Hakan Dündar | 230201038 | CompEng | [e-mail] |
 
 Instructor: Prof. Dr. Ismail Avcibas · Submission date: [DD Month YYYY]
 
@@ -39,7 +38,6 @@ responsibility for them.
 | Necip Sökmen | | |
 | Besma Bakırcı | | |
 | Abdelrahman Ahmed Abdelhamid Ahmed Elkhamisi | | |
-| Hakan Dündar | | |
 
 ## Abstract
 
