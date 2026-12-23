@@ -1,7 +1,9 @@
 <!--
 DRAFT. Structure follows Signals_and_Systems_Project_Report_Template.pdf (pp. 1-11).
 Final report: copy into the Word template, Calibri 11, A4, 10-15 pages,
-equations with the Word equation editor, save as P13_<TeamName>_Report.pdf.
+equations with the Word equation editor, save as
+"GROUP13-COMPRESSING SOUND BY THROWING AWAY FOURIER COEFFICIENTS.pdf"
+(name from the instructor's LMS announcement; every member uploads the same PDF).
 Everything in [square brackets] is still to be filled in by the team.
 NO number in Sections 4-5 may come from the SYNTHETIC demo: use only
 results/*/real/ produced from our own phone recordings and real listeners.

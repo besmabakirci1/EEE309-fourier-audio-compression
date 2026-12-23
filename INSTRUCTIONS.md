@@ -10,6 +10,7 @@ Source abbreviations:
 * **[P]** `Signals_and_Systems_Project_Proposals.pdf` (40 pages; Project 13 is on page 13)
 * **[T]** `Signals_and_Systems_Project_Report_Template.pdf` (11 pages; worked example is Project 1 / DTMF — used only as a format example)
 * **[G]** `Group List.pdf` (6 pages, EEE311/EEE309, 2627 Fall)
+* **[A]** Instructor's announcement on LMS with the three PDFs (posted 3 December 2026; text pasted by a team member, not stored in the repo)
 
 ## 1. Assignment
 
@@ -56,13 +57,17 @@ Hints given by the instructor ([P] p. 13, "Hints to get you started"):
 | Cover page: university, faculty, departments, title, "Project 13 of the Term Project Proposals", table of members (name, student ID, department, e-mail), instructor, submission date. | [T] p. 1 |
 | Recommended length **10–15 pages** without appendices; **Calibri 11, single column, A4**. | [T] p. 2 |
 | Number and caption every figure and table and refer to each in the text; equations with the Word equation editor, not pictures. | [T] p. 2 |
-| Submit **one PDF named `P13_TeamName_Report.pdf`** (template example: `P01_TeamName_Report.pdf`) **plus a ZIP with code and data**. | [T] p. 2 |
+| Name the PDF **`GROUPXX-PROJECT TITLE.pdf`**, for us **`GROUP13-COMPRESSING SOUND BY THROWING AWAY FOURIER COEFFICIENTS.pdf`**. This replaces the template's `P01_TeamName_Report.pdf`. | [A] |
+| The template also asks for **a ZIP with code and data**; the announcement does not mention it. | [T] p. 2 |
+| **Every member uploads the same report** to the LMS assignment of their own course: EEE students to EEE311, CENG students to EEE309. | [A] |
+| Follow the template; reports that do not follow it get a grade penalty. | [A] |
+| Groups are interdisciplinary (EEE and CENG) and fixed; doing the project alone gives a zero grade. MATLAB or Python may be used. | [A] |
 | Declaration of Originality and Use of AI Tools, signed by every member; measurements made by the team with their own phones. | [T] p. 2 |
 | Structure: Abstract (150–200 words, written last) · 1 Introduction · 2 Background · 3 Method and Experimental Setup (incl. phone-recording table: phone model, app/format, sampling rate, software) · 4 Experiments and Results (purpose / what was done / figure or table / one-sentence result) · 5 Discussion · 6 What This Project Taught Us (**a paragraph by every member**) · 7 Division of Work (honest table) · 8 Use of AI Tools · 9 Conclusion · References (one style, IEEE shown, textbook included) · Appendix A Code (1–2 pages; full code in the ZIP) | [T] pp. 2–10 |
 | Pre-submission checklist (axes with units, recording settings reported, every member in Section 6, …). Delete it from the final report. | [T] p. 11 |
 
-**Not found in the documents:** submission deadline, presentation/demo
-requirement, grading weights. Ask the instructor; do not guess.
+**Not found in the documents or the announcement:** submission deadline,
+presentation/demo requirement, grading weights, whether the ZIP is still required. Ask the instructor; do not guess.
 
 ## 5. Our implementation choices (NOT instructor requirements)
 
