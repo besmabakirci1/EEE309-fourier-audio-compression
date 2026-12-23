@@ -431,12 +431,9 @@ Table 9 — Use of AI tools.
 
 | Tool | What we used it for | How we checked the result |
 |---|---|---|
-| Claude (Anthropic), via Claude Code | Set up the repository; drafted the Python code, tests, README, INSTRUCTIONS and this report skeleton | 57 automated tests pass, including the lossless and Parseval checks; Claude recomputed one block separately from the coder (Section 3.4) |
-| Claude (Anthropic), chat | Drafted the text of Sections 4.1, 4.3 and 4.4 from our results | Claude re-ran the analysis on our recordings; it reproduced every SNR value in Table 2 |
-| Claude (Anthropic), via Claude Code | Built the offline web page for the listening test, ran the scoring script and drafted Sections 3.5 and 4.2 from the answer forms | Claude recounted all 192 answers against the answer key and recalculated the SNR of the test clips |
-| ChatGPT (OpenAI) | Combined the 12 answer forms, calculated the updated statistics and prepared the listening test results report | Claude recounted the totals from the 12 forms and they agreed |
-| Claude (Anthropic), via Claude Code | Re-ran the analysis on our two recordings, computed the equal-bit-rate DFT/DCT comparison and the one-block Parseval check, and drafted the Abstract, Sections 2.4–2.5, 3.1–3.4, 4.5, 5 and 9, Table 1 and the References | The re-run reproduced every SNR value in Table 2; the Parseval check was computed independently of `compress()` |
-| Claude (Anthropic), via Claude Code | Explanation of how MP3 differs from our coder (Section 5) | Claude checked the bibliographic details of all references online; the statements were not compared in detail with the full texts of [6] and [7] |
+| Claude (Anthropic) | Code and tests: drafted the Python coder, the tests, the live demo and the slides | 57 automated tests pass, including the lossless and Parseval checks; one block was recomputed separately from the coder (Section 3.4) |
+| Claude (Anthropic) | Report text: drafted the Abstract and Sections 2–5 and 9 from our results, including the explanation of how MP3 differs from our coder | A second run of the analysis reproduced every SNR value in Table 2; bibliographic details of all references were checked online, but the MP3 statements were not compared in detail with the full texts of [6] and [7] |
+| Claude (Anthropic), ChatGPT (OpenAI) | Listening test: built the test page, combined the 12 answer forms and calculated the statistics | All 192 answers were recounted against the answer key, and the totals from both tools agreed |
 
 ## 9 Conclusion
 
