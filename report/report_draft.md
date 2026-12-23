@@ -62,7 +62,7 @@ same bit rate. These results hold only for our two recordings and 12 listeners.
 
 Audio files are large: one minute of CD-quality stereo sound needs about 10 MB.
 Formats such as MP3 store far less by describing each short piece of sound in
-the frequency domain and keeping only what matters most. This project tests the
+the frequency domain and keeping only what matters most [1]. This project tests the
 simplest version of that idea. We cut a recording into blocks of 1024 samples,
 compute the discrete Fourier transform (DFT) of each block, keep only the
 largest coefficients, and rebuild the sound from them. We then ask two
@@ -86,14 +86,14 @@ For a block x[n], n = 0,…,N−1 with N = 1024, the DFT is
 X[k] = Σ_{n=0}^{N−1} x[n] e^{−j2πkn/N},  k = 0,…,N−1, with bin frequency f_k = k f_s / N.
 
 For real x[n], X[N−k] = X*[k]. X[0] (DC) and X[N/2] (Nyquist) are real. Only
-the N/2+1 = 513 values X[0..512] need to be computed (`numpy.fft.rfft`) [1].
+the N/2+1 = 513 values X[0..512] need to be computed (`numpy.fft.rfft`) [2].
 
 ### 2.2 Parseval's relation and the error
 
 Σ|x[n]|² = (1/N) Σ|X[k]|². If a set D of coefficients is set to zero, the
 time-domain error e = x − y has energy E_e = (1/N) Σ_{k∈D}|X[k]|². Keeping the
 largest |X[k]| therefore minimises the error energy for a given number of kept
-coefficients. We use this relation to check our code (Section 3.4).
+coefficients [2]. We use this relation to check our code (Section 3.4).
 
 ### 2.3 Signal-to-noise ratio
 
@@ -107,14 +107,14 @@ w_a and synthesis window w_s whose product w_a·w_s = w_Hann satisfies
 Σ_m w_Hann[n − mN/2] = 1, overlap-add reconstructs the signal exactly when
 nothing is discarded, and the synthesis window fades the coding error at block
 edges. This "constant overlap-add" (COLA) condition and the use of a
-square-root window on both sides are explained in [2].
+square-root window on both sides are explained in [3].
 
 ### 2.5 DCT (optional)
 
 The orthonormal DCT-II of a block is
 
 C[k] = α_k Σ_{n=0}^{N−1} x[n] cos( π(2n+1)k / (2N) ),  k = 0,…,N−1,
-with α_0 = √(1/N) and α_k = √(2/N) for k ≥ 1 [3].
+with α_0 = √(1/N) and α_k = √(2/N) for k ≥ 1 [4].
 
 Its N coefficients are real, so a kept coefficient needs one value instead of
 two, and Parseval's relation holds without a scaling factor: Σx[n]² = ΣC[k]².
@@ -122,7 +122,7 @@ The DFT treats a block as one period of a periodic signal; if the first and
 last samples of the block differ, this periodic extension has a jump, which
 spreads energy over many coefficients. The DCT corresponds to an even
 (mirrored) extension that has no such jump, so the energy of a typical audio
-block is concentrated in fewer coefficients [3].
+block is concentrated in fewer coefficients [4].
 
 ## 3 Method and Experimental Setup
 
@@ -274,7 +274,7 @@ In this test the SNR did not predict which signal sounded worse. At every fracti
 
 The mean confidence was 4.91 of 5, so it says little about which clips were harder to judge. Comments were written in 15 of the 192 trials, all by P01 and P05. P01 described the coded speech as "metallic, robotic" at 2 % and "choppy" at 10 %, and P05 described the music at 2 % as "watery, warbling". The comments are not proof of audible distortion: P05 also wrote "clicks" for a hidden original.
 
-These thresholds are an indication for our two recordings and this small group, and not a general result. As methodological background we used two ITU-R recommendations on listening tests, BS.1116-3 [4] and BS.1284-2 [5]. Our test is much simpler and does not claim to comply with either.
+These thresholds are an indication for our two recordings and this small group, and not a general result. As methodological background we used two ITU-R recommendations on listening tests, BS.1116-3 [5] and BS.1284-2 [6]. Our test is much simpler and does not claim to comply with either.
 
 ### 4.3 Experiment 3 — Blocking artefacts and overlapping windows
 
@@ -391,7 +391,7 @@ produces only N/2 new coefficients per block, because the aliasing it creates
 cancels between neighbouring blocks [8].
 
 **How MP3 differs from our coder.** MP3 (MPEG-1 Layer III) also codes short
-blocks in the frequency domain, but differs in four main ways [6], [7]:
+blocks in the frequency domain, but differs in four main ways [1], [7]:
 (1) a filter bank (32 subbands followed by an MDCT) with overlap and no extra
 data cost, and shorter blocks for sudden sounds to avoid pre-echo;
 (2) a psychoacoustic model that estimates, for each block, how much noise the
@@ -446,7 +446,7 @@ Table 9 — Use of AI tools.
 | Tool | What we used it for | How we checked the result |
 |---|---|---|
 | Claude (Anthropic) | Code and tests: drafted the Python coder, the tests, the live demo and the slides | 57 automated tests pass, including the lossless and Parseval checks; one block was recomputed separately from the coder (Section 3.4) |
-| Claude (Anthropic) | Report text: drafted the Abstract and Sections 2–5 and 9 from our results, including the explanation of how MP3 differs from our coder | A second run of the analysis reproduced every SNR value in Table 2; bibliographic details of all references were checked online, but the MP3 statements were not compared in detail with the full texts of [6] and [7] |
+| Claude (Anthropic) | Report text: drafted the Abstract and Sections 2–5 and 9 from our results, including the explanation of how MP3 differs from our coder | A second run of the analysis reproduced every SNR value in Table 2; bibliographic details of all references were checked online, but the MP3 statements were not compared in detail with the full texts of [1] and [7] |
 | Claude (Anthropic), ChatGPT (OpenAI) | Listening test: built the test page, combined the 12 answer forms and calculated the statistics | All 192 answers were recounted against the answer key, and the totals from both tools agreed |
 
 ## 9 Conclusion
@@ -468,15 +468,14 @@ recordings, more listeners and fractions between 30 % and 50 %, and replace
 model, as MP3 does, using the MDCT to get overlap without doubling the data.
 
 ## References
-[1] A. V. Oppenheim, A. S. Willsky and S. H. Nawab, *Signals and Systems*, 2nd ed. Upper Saddle River, NJ, USA: Prentice Hall, 1997.
-[2] J. O. Smith III, *Spectral Audio Signal Processing*. W3K Publishing, 2011. Online: https://ccrma.stanford.edu/~jos/sasp/ (chapter "Overlap-Add (OLA) STFT Processing"), accessed 23 December 2026.
-[3] N. Ahmed, T. Natarajan and K. R. Rao, "Discrete cosine transform," *IEEE Transactions on Computers*, vol. C-23, no. 1, pp. 90–93, Jan. 1974, doi: 10.1109/T-C.1974.223784.
-[4] ITU-R, "Methods for the subjective assessment of small impairments in audio systems," Recommendation ITU-R BS.1116-3, Feb. 2015. Available: https://www.itu.int/rec/R-REC-BS.1116-3-201502-I/en, accessed 23 December 2026.
-[5] ITU-R, "General methods for the subjective assessment of sound quality," Recommendation ITU-R BS.1284-2, Jan. 2019. Available: https://www.itu.int/dms_pubrec/itu-r/rec/bs/R-REC-BS.1284-2-201901-I!!PDF-E.pdf, accessed 23 December 2026.
-[6] D. Pan, "A tutorial on MPEG/audio compression," *IEEE MultiMedia*, vol. 2, no. 2, pp. 60–74, 1995, doi: 10.1109/93.388209.
+[1] D. Pan, "A tutorial on MPEG/audio compression," *IEEE MultiMedia*, vol. 2, no. 2, pp. 60–74, 1995, doi: 10.1109/93.388209.
+[2] A. V. Oppenheim, A. S. Willsky and S. H. Nawab, *Signals and Systems*, 2nd ed. Upper Saddle River, NJ, USA: Prentice Hall, 1997.
+[3] J. O. Smith III, *Spectral Audio Signal Processing*. W3K Publishing, 2011. Online: https://ccrma.stanford.edu/~jos/sasp/ (chapter "Overlap-Add (OLA) STFT Processing"), accessed 23 December 2026.
+[4] N. Ahmed, T. Natarajan and K. R. Rao, "Discrete cosine transform," *IEEE Transactions on Computers*, vol. C-23, no. 1, pp. 90–93, Jan. 1974, doi: 10.1109/T-C.1974.223784.
+[5] ITU-R, "Methods for the subjective assessment of small impairments in audio systems," Recommendation ITU-R BS.1116-3, Feb. 2015. Available: https://www.itu.int/rec/R-REC-BS.1116-3-201502-I/en, accessed 23 December 2026.
+[6] ITU-R, "General methods for the subjective assessment of sound quality," Recommendation ITU-R BS.1284-2, Jan. 2019. Available: https://www.itu.int/dms_pubrec/itu-r/rec/bs/R-REC-BS.1284-2-201901-I!!PDF-E.pdf, accessed 23 December 2026.
 [7] T. Painter and A. Spanias, "Perceptual coding of digital audio," *Proceedings of the IEEE*, vol. 88, no. 4, pp. 451–515, Apr. 2000, doi: 10.1109/5.842996.
 [8] J. P. Princen and A. B. Bradley, "Analysis/synthesis filter bank design based on time domain aliasing cancellation," *IEEE Transactions on Acoustics, Speech, and Signal Processing*, vol. 34, no. 5, pp. 1153–1161, Oct. 1986, doi: 10.1109/TASSP.1986.1164954.
-
 
 ## Appendix A — Code
 
