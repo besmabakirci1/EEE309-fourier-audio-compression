@@ -138,9 +138,15 @@ are handled, and that overlap-add with the chosen windows is exact.
 
 ### 3.5 Listening test
 
-[Number of listeners, headphones, room, clips (2, 5, 10, 20, 30, 50 % kept +
-hidden reference), randomised codes, answer key kept separate, threshold
-definition.]
+We ran a small blind listening test to find the fraction of coefficients at which a difference becomes audible. We collected 12 answer forms (P01–P12). Each form has 16 trials, 8 for speech and 8 for music, which gives 192 answers with none missing.
+
+The test used the first 5 s of our speech and music recordings. Of the 16 clips, 12 were coded: for each recording, versions with 2, 5, 10, 20, 30 and 50 % of the coefficients kept (DFT, blocks of 1024 samples, no overlap). The other 4 were catch clips, two hidden copies of the original per recording. They show how often a listener reports a difference when there is none (the false-alarm rate).
+
+The clips had random code names and a different random order on each form, and were played on an offline web page. In each trial the clip was compared with the original recording (the reference). The listener then answered whether the clip sounded different (yes or no), how sure they were (1 to 5), and could add a comment. Listeners were told that some clips may be identical to the reference. The answer key was kept in a separate file that was not part of the test page.
+
+Nine of the 12 listeners took the test quickly in one group session, with forms saved 78 to 103 s apart, so they may not have played every clip in full. Without these nine, the speech threshold stays at 30 % and the music threshold changes from 5 % to 10 %. We did not control the headphones, the room or the playback volume.
+
+We define the threshold as the largest fraction at which at least half of the answers say "different".
 
 ## 4 Experiments and Results
 
@@ -165,8 +171,38 @@ Figure 1 (REAL_snr_vs_fraction_speech_vs_music.png) shows the SNR of both record
 For both signals the SNR rises as more coefficients are kept, and speech is higher than music at every tested fraction below 100 %. The gap is largest at 30 % (6.7 dB). A likely explanation is that in each block the energy of our speech recording is concentrated in fewer strong frequency components, while the music spreads it over more components, so more of it is lost when the small ones are discarded. This result applies to our two recordings and not to all speech and music. With 100 % of the coefficients kept, the SNR is about 311 dB for both, which is only numerical rounding error and confirms that the chain reconstructs the input.
 
 ### 4.2 Experiment 2 — Listening test
+
 Purpose: to find the fraction at which listeners start to hear a difference.
-[Table from results/metrics/listening_test/listening_scores.csv, false-alarm rate, threshold.]
+
+Table 2 — Answers "different" from all 12 listeners. The SNR is measured on the 5 s clips used in the test, so it differs slightly from Section 4.1, which uses the whole recordings.
+
+| Kept per block | Speech: SNR (dB) | Speech: heard a difference | Music: SNR (dB) | Music: heard a difference |
+|---|---|---|---|---|
+| 2 % | 11.0 | 12 of 12 (100.0 %) | 7.8 | 12 of 12 (100.0 %) |
+| 5 % | 16.3 | 12 of 12 (100.0 %) | 13.2 | 11 of 12 (91.7 %) |
+| 10 % | 20.4 | 12 of 12 (100.0 %) | 16.5 | 4 of 12 (33.3 %) |
+| 20 % | 26.8 | 10 of 12 (83.3 %) | 19.7 | 2 of 12 (16.7 %) |
+| 30 % | 32.1 | 6 of 12 (50.0 %) | 22.3 | 1 of 12 (8.3 %) |
+| 50 % | 36.8 | 2 of 12 (16.7 %) | 27.8 | 1 of 12 (8.3 %) |
+| All coded clips | – | 54 of 72 (75.0 %) | – | 31 of 72 (43.1 %) |
+| Hidden original (false alarms) | – | 3 of 24 (12.5 %) | – | 2 of 24 (8.3 %) |
+
+Over both signals, a difference was reported in 85 of 144 coded trials (59.0 %) and in 5 of 48 catch trials (10.4 %). Counting "yes" for a coded clip and "no" for a catch clip as correct, 128 of 192 answers were correct (66.7 %). This is not a score for the listeners: "no" for a coded clip can simply mean that the distortion was not audible.
+
+Table 3 — Thresholds and false-alarm rates (12 listeners).
+
+| | Speech | Music |
+|---|---|---|
+| Threshold | 30 % (0.30) | 5 % (0.05) |
+| False-alarm rate | 12.5 % (3 of 24) | 8.3 % (2 of 24) |
+
+For speech, all listeners reported a difference up to 10 %, and the number then falls to 10 of 12 at 20 %. The threshold of 30 % is only just reached, with exactly 6 of 12. For music, detection falls quickly between 5 % (11 of 12) and 10 % (4 of 12).
+
+In this test the SNR did not predict which signal sounded worse. At every fraction the speech clip had the higher SNR, but from 5 % upwards its distortion was reported more often than that of the music. At 30 %, for example, 6 of 12 listeners reported a difference in speech at 32.1 dB, but only 1 of 12 in music at 22.3 dB. A possible reason is that clicks at block edges stand out in the pauses of speech and are partly hidden by continuous music. The music clip was also about 8 dB quieter than the speech clip, which may have made its distortion harder to hear. We did not test these explanations separately.
+
+The mean confidence was 4.91 of 5, so it says little about which clips were harder to judge. Comments were written in 15 of the 192 trials, all by P01 and P05. P01 described the coded speech as "metallic, robotic" at 2 % and "choppy" at 10 %, and P05 described the music at 2 % as "watery, warbling". The comments are not proof of audible distortion: P05 also wrote "clicks" for a hidden original.
+
+These thresholds are an indication for our two recordings and this small group, and not a general result. As methodological background we used two ITU-R recommendations on listening tests, BS.1116-3 [4] and BS.1284-2 [5]. Our test is much simpler and does not claim to comply with either.
 
 ### 4.3 Experiment 3 — Blocking artefacts and overlapping windows
 
@@ -214,7 +250,7 @@ group), how MP3 differs — check any AI explanation against reliable sources.]
 [One paragraph per member, in their own words.]
 
 ## 7 Division of Work
-Table — Division of work. [Fill in honestly; every member in several rows.]
+Table 4 — Division of work. [Fill in honestly; every member in several rows.]
 
 | Task | Main contributors |
 |---|---|
@@ -232,6 +268,8 @@ Table — Division of work. [Fill in honestly; every member in several rows.]
 |---|---|---|
 | Claude (Anthropic), via Claude Code | Set up the repository; drafted the Python code, tests, README, INSTRUCTIONS and this report skeleton | [Team: describe how you reviewed the code, re-ran the tests, checked Parseval and SNR by hand] |
 | Claude (Anthropic), chat | Drafted the text of Sections 4.1, 4.3 and 4.4 from our results | [Team: describe how you checked the numbers against the CSV files] |
+| Claude (Anthropic), via Claude Code | Built the offline web page for the listening test, ran the scoring script and drafted Sections 3.5 and 4.2 from the answer forms | Claude recounted all 192 answers against the answer key and recalculated the SNR of the test clips; [Team: add the checks done by a team member] |
+| ChatGPT (OpenAI) | Combined the 12 answer forms, calculated the updated statistics and prepared the listening test results report | Claude recounted the totals from the 12 forms and they agreed; [Team: add the checks done by a team member] |
 | [ ] | [e.g. explanation of MP3] | [compared with reference [ ]] |
 
 ## 9 Conclusion
@@ -241,6 +279,8 @@ Table — Division of work. [Fill in honestly; every member in several rows.]
 [1] A. V. Oppenheim, A. S. Willsky and S. H. Nawab, *Signals and Systems*, 2nd ed. Prentice Hall, 1997.
 [2] [Reference for overlap-add / windowing, e.g. a DSP textbook.]
 [3] [Reference for MP3 / transform coding, with URL and access date if online.]
+[4] ITU-R, "Methods for the subjective assessment of small impairments in audio systems," Recommendation ITU-R BS.1116-3, Feb. 2015. Available: https://www.itu.int/rec/R-REC-BS.1116-3-201502-I/en
+[5] ITU-R, "General methods for the subjective assessment of sound quality," Recommendation ITU-R BS.1284-2, Jan. 2019. Available: https://www.itu.int/dms_pubrec/itu-r/rec/bs/R-REC-BS.1284-2-201901-I!!PDF-E.pdf
 
 ## Appendix A — Code
 [1–2 pages: `compress()` from src/codec.py. Full code in the ZIP; run instructions in README.md.]
