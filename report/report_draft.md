@@ -128,7 +128,9 @@ block is concentrated in fewer coefficients [3].
 
 ### 3.1 Coding chain
 
-Figure 1 — Coding chain.
+Figure 1 shows the coding chain.
+
+![Figure 1 — The coding chain. The window and overlap-add steps are used only with 50 % overlap.](report/figures/coding_chain.png)
 
 WAV file → mono, scaled to [−1, 1] → blocks of N = 1024 samples (last block
 zero-padded) → (analysis window, overlap only) → DFT → keep the K largest
@@ -218,7 +220,9 @@ We define the threshold as the largest fraction at which at least half of the an
 
 Purpose: to compare how speech and music degrade as fewer coefficients are kept.
 
-Figure 2 (REAL_snr_vs_fraction_speech_vs_music.png) shows the SNR of both recordings for block coding without overlap; Table 2 lists the values.
+Figure 2 shows the SNR of both recordings for block coding without overlap; Table 2 lists the values.
+
+![Figure 2 — SNR against the fraction of DFT coefficients kept per block, speech and music (1024-sample blocks, no overlap).](results/figures/real/REAL_snr_vs_fraction_speech_vs_music.png)
 
 Table 2 — SNR against the fraction of coefficients kept (DFT, no overlap, whole recordings).
 
@@ -255,6 +259,8 @@ Table 3 — Answers "different" from all 12 listeners. The SNR is measured on th
 
 Over both signals, a difference was reported in 85 of 144 coded trials (59.0 %) and in 5 of 48 catch trials (10.4 %). Counting "yes" for a coded clip and "no" for a catch clip as correct, 128 of 192 answers were correct (66.7 %). This is not a score for the listeners: "no" for a coded clip can simply mean that the distortion was not audible.
 
+Table 4 summarises the thresholds and false-alarm rates.
+
 Table 4 — Thresholds and false-alarm rates (12 listeners).
 
 | | Speech | Music |
@@ -274,7 +280,9 @@ These thresholds are an indication for our two recordings and this small group, 
 
 Purpose: to show blocking at block edges and how 50 % overlap reduces it.
 
-Figure 3 (REAL_speech_blocking_before_after.png) shows one block edge of the speech recording with 5 % of the coefficients kept. Without overlap the reconstructed waveform jumps suddenly at the edge and the error there exceeds 0.1 in amplitude. With 50 % overlap and sqrt-Hann windows the jump disappears and the reconstruction follows the original closely. The music recording is shown in REAL_music_blocking_before_after.png. Table 5 compares the two framings.
+Figure 3 shows one block edge of the speech recording with 5 % of the coefficients kept. Without overlap the reconstructed waveform jumps suddenly at the edge and the error there exceeds 0.1 in amplitude. With 50 % overlap and sqrt-Hann windows the jump disappears and the reconstruction follows the original closely. The music recording behaves in the same way. Table 5 compares the two framings.
+
+![Figure 3 — One block edge of the speech recording, 5 % of the coefficients kept. Top: without overlap. Middle: 50 % overlap with sqrt-Hann windows. Bottom: reconstruction error.](results/figures/real/REAL_speech_blocking_before_after.png)
 
 Table 5 — Blocking and data cost with 5 % of the coefficients kept.
 
@@ -287,7 +295,9 @@ Table 5 — Blocking and data cost with 5 % of the coefficients kept.
 
 In the listening check the speech at 5 % without overlap was very clear, while a crackling noise could be heard in the compressed music. With 50 % overlap the crackling in the music was reduced and it sounded better, while the speech sounded about the same with and without overlap.
 
-At the same fraction, overlap raises the SNR by about 1.5 to 1.7 dB and brings the edge jump ratio close to 1, but it roughly doubles the bit rate. At a similar bit rate, coding without overlap and keeping 10 % gives a higher SNR than overlap with 5 %: 21.5 dB against 18.9 dB for speech (about 100 kbit/s), and 18.4 dB against 15.3 dB for music (about 92 kbit/s). In terms of SNR, the extra kbit/s are therefore not worth it at low and medium bit rates (Figure 4, REAL_snr_vs_bitrate_overlap_cost.png). For speech, overlap only gives a higher SNR above roughly 500 to 600 kbit/s. SNR does not measure how annoying clicks at block edges sound, so overlap may still be preferred for listening.
+At the same fraction, overlap raises the SNR by about 1.5 to 1.7 dB and brings the edge jump ratio close to 1, but it roughly doubles the bit rate. At a similar bit rate, coding without overlap and keeping 10 % gives a higher SNR than overlap with 5 %: 21.5 dB against 18.9 dB for speech (about 100 kbit/s), and 18.4 dB against 15.3 dB for music (about 92 kbit/s). In terms of SNR, the extra kbit/s are therefore not worth it at low and medium bit rates (Figure 4). For speech, overlap only gives a higher SNR above roughly 500 to 600 kbit/s. SNR does not measure how annoying clicks at block edges sound, so overlap may still be preferred for listening.
+
+![Figure 4 — SNR against coding cost (kbit/s) without overlap and with 50 % overlap, speech (left) and music (right).](results/figures/real/REAL_snr_vs_bitrate_overlap_cost.png)
 
 ### 4.4 Experiment 4 — Storage cost
 
@@ -311,14 +321,12 @@ The compression ratio is much smaller than the fraction of coefficients suggests
 Purpose: to see whether the DCT keeps more of the signal than the DFT for the
 same number of bits.
 
-Figure 5 (REAL_OPTIONAL_dft_vs_dct.png) compares the two transforms without
-overlap. At the same fraction kept, the DCT gives a higher SNR, for example
-24.3 dB against 21.5 dB for speech at 10 %. This comparison favours the DCT,
-however, because a kept DCT coefficient costs one value and a kept DFT
+At the same fraction kept, the DCT gives a higher SNR, for example 24.3 dB
+against 21.5 dB for speech at 10 %. This comparison favours the DCT, however, because a kept DCT coefficient costs one value and a kept DFT
 coefficient costs a share of a complex value. With our cost model a kept DCT
 coefficient needs 10 + 16 = 26 bits, and a kept DFT conjugate pair, which
 counts as 2, needs 10 + 2·16 = 42 bits, or 21 bits per counted coefficient.
-Table 7 therefore compares the two at about the same bit rate: for each DCT
+Figure 5 and Table 7 therefore compare the two at about the same bit rate: for each DCT
 fraction the DFT fraction was raised until its bit rate matched.
 
 Table 7 — DFT and DCT at about the same bit rate (no overlap, whole recordings).
@@ -334,6 +342,8 @@ The DFT bit rate is up to 0.9 kbit/s lower than the DCT bit rate.
 | Music | 5 % | 6.2 % | 57.6 | 15.8 | 15.3 | +0.5 |
 | Music | 10 % | 12.4 % | 114.7 | 20.4 | 19.7 | +0.7 |
 | Music | 20 % | 24.9 % | 230.0 | 25.3 | 24.1 | +1.2 |
+
+![Figure 5 — SNR against coding cost for the DFT and the DCT-II without overlap, speech (left) and music (right).](results/figures/real/REAL_OPTIONAL_dft_vs_dct.png)
 
 At equal bit rate the DCT is still better for both recordings, by 0.4 to
 2.6 dB, and the advantage grows with the bit rate. This agrees with the
@@ -401,17 +411,19 @@ listeners, uncontrolled headphones and rooms, nine quickly completed forms
 
 ## 6 What This Project Taught Us
 
-**Faris Fayez Alfadl Mohamedelhassan.** [Paragraph in your own words.]
+**Faris Fayez Alfadl Mohamedelhassan** (EEE): [3–5 sentences in your own words.]
 
-**Huseyn Karimov.** [Paragraph in your own words.]
+**Huseyn Karimov** (EEE): [3–5 sentences in your own words.]
 
-**Necip Sökmen.** [Paragraph in your own words.]
+**Necip Sökmen** (EEE): [3–5 sentences in your own words.]
 
-**Besma Bakırcı.** [Paragraph in your own words.]
+**Besma Bakırcı** (CompEng): [3–5 sentences in your own words.]
 
-**Abdelrahman Ahmed Abdelhamid Ahmed Elkhamisi.** [Paragraph in your own words.]
+**Abdelrahman Ahmed Abdelhamid Ahmed Elkhamisi** (CompEng): [3–5 sentences in your own words.]
 
 ## 7 Division of Work
+Table 8 shows who did what.
+
 Table 8 — Division of work.
 
 | Task | Main contributors |
@@ -426,6 +438,8 @@ Table 8 — Division of work.
 | Presentation and live demo | Besma Bakırcı |
 
 ## 8 Use of AI Tools
+
+Table 9 lists the AI tools we used, what we used them for and how the results were checked.
 
 Table 9 — Use of AI tools.
 
@@ -454,11 +468,11 @@ recordings, more listeners and fractions between 30 % and 50 %, and replace
 model, as MP3 does, using the MDCT to get overlap without doubling the data.
 
 ## References
-[1] A. V. Oppenheim, A. S. Willsky and S. H. Nawab, *Signals and Systems*, 2nd ed. Prentice Hall, 1997.
+[1] A. V. Oppenheim, A. S. Willsky and S. H. Nawab, *Signals and Systems*, 2nd ed. Upper Saddle River, NJ, USA: Prentice Hall, 1997.
 [2] J. O. Smith III, *Spectral Audio Signal Processing*. W3K Publishing, 2011. Online: https://ccrma.stanford.edu/~jos/sasp/ (chapter "Overlap-Add (OLA) STFT Processing"), accessed 23 December 2026.
 [3] N. Ahmed, T. Natarajan and K. R. Rao, "Discrete cosine transform," *IEEE Transactions on Computers*, vol. C-23, no. 1, pp. 90–93, Jan. 1974, doi: 10.1109/T-C.1974.223784.
-[4] ITU-R, "Methods for the subjective assessment of small impairments in audio systems," Recommendation ITU-R BS.1116-3, Feb. 2015. Available: https://www.itu.int/rec/R-REC-BS.1116-3-201502-I/en
-[5] ITU-R, "General methods for the subjective assessment of sound quality," Recommendation ITU-R BS.1284-2, Jan. 2019. Available: https://www.itu.int/dms_pubrec/itu-r/rec/bs/R-REC-BS.1284-2-201901-I!!PDF-E.pdf
+[4] ITU-R, "Methods for the subjective assessment of small impairments in audio systems," Recommendation ITU-R BS.1116-3, Feb. 2015. Available: https://www.itu.int/rec/R-REC-BS.1116-3-201502-I/en, accessed 23 December 2026.
+[5] ITU-R, "General methods for the subjective assessment of sound quality," Recommendation ITU-R BS.1284-2, Jan. 2019. Available: https://www.itu.int/dms_pubrec/itu-r/rec/bs/R-REC-BS.1284-2-201901-I!!PDF-E.pdf, accessed 23 December 2026.
 [6] D. Pan, "A tutorial on MPEG/audio compression," *IEEE MultiMedia*, vol. 2, no. 2, pp. 60–74, 1995, doi: 10.1109/93.388209.
 [7] T. Painter and A. Spanias, "Perceptual coding of digital audio," *Proceedings of the IEEE*, vol. 88, no. 4, pp. 451–515, Apr. 2000, doi: 10.1109/5.842996.
 [8] J. P. Princen and A. B. Bradley, "Analysis/synthesis filter bank design based on time domain aliasing cancellation," *IEEE Transactions on Acoustics, Speech, and Signal Processing*, vol. 34, no. 5, pp. 1153–1161, Oct. 1986, doi: 10.1109/TASSP.1986.1164954.
@@ -470,7 +484,8 @@ The central function of the coder, `compress()` from `src/codec.py`. The helper
 functions it calls (`framing_params`, `split_into_blocks`, `forward`,
 `select_largest`, `inverse`, `overlap_add`, `coefficient_costs`,
 `coefficient_energy`) are in the same file. The full code, the tests and the
-run instructions (README.md) are in the ZIP file.
+run instructions (README.md) are in the ZIP file. All results in Section 4 are
+reproduced with `python run.py analyze --speech data/raw/speech.wav --music data/raw/music.wav`.
 
 ```python
 def compress(
