@@ -434,7 +434,7 @@ name next to the item. No one is assigned yet.
 - [x] Instructor's ZIP copied to `course_materials/original/`, three PDFs extracted to `course_materials/extracted/` (originals in Downloads untouched).
 - [x] Group 13 → Project 13 checked in `Group List.pdf` (p. 2).
 - [x] Requirements summarised with page references in `INSTRUCTIONS.md`.
-- [ ] Ask the instructor for the **deadline**, whether there is a presentation, and the team name to use in `P13_TeamName_Report.pdf` (none of these are in the PDFs). *Done when:* answers are written into `INSTRUCTIONS.md` §4.
+- [ ] Ask the instructor for the **deadline**, whether there is a presentation, and whether the ZIP of code and data is still required (not in the PDFs or the LMS announcement). *Done when:* answers are written into `INSTRUCTIONS.md` §4.
 
 ### Code (required items, Proposals p. 13)
 - [x] WAV input for speech and music (any bit depth, stereo → mono), clear error for M4A. *Checked:* `tests/test_codec.py::test_wav_roundtrip_and_stereo`; manual run with an M4A and a 44.1 kHz stereo WAV.
@@ -490,7 +490,7 @@ name next to the item. No one is assigned yet.
 - [ ] Section 7: honest division-of-work table.
 - [ ] Section 8: AI-use table (see "AI use" below), completed by the team.
 - [ ] Signed declaration; cover page complete; template checklist (p. 11) gone through and deleted.
-- [ ] Export `P13_<TeamName>_Report.pdf` and a ZIP of code + data (`git archive -o P13_code.zip HEAD` plus the recordings the team agrees to include). *Done when:* both are uploaded before the deadline.
+- [ ] Export `GROUP13-COMPRESSING SOUND BY THROWING AWAY FOURIER COEFFICIENTS.pdf` (file name from the instructor's LMS announcement) and, if still required, a ZIP of code + data (`git archive -o GROUP13_code.zip HEAD` plus the recordings the team agrees to include). *Done when:* **every member** has uploaded the same PDF to their own LMS (EEE311 for EEE students, EEE309 for CENG students) before the deadline.
 
 ---
 
