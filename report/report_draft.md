@@ -200,7 +200,11 @@ also 0.021525, identical to the error of `compress()` in the same block. The
 block SNR is 21.3 dB. Over the whole recordings, the error energy predicted
 from the discarded coefficients and the measured error energy agree to at
 least 14 significant digits at every fraction (`parseval_predicted_error` and
-`measured_padded_error` in `snr_measurements.csv`).
+`measured_padded_error` in `snr_measurements.csv`). The analysis was run on two
+computers from the same two recordings (identical SHA-256 checksums): by Necip
+Sökmen on 12 December 2026 (Python 3.14.11) and again on 23 December 2026
+(Python 3.15.2). All SNR, blocking and bit-count values agree; only the
+rounding-error SNR at 100 % kept differs slightly (about 311 dB in both runs).
 
 ### 3.5 Listening test
 
@@ -446,7 +450,7 @@ Table 9 — Use of AI tools.
 | Tool | What we used it for | How we checked the result |
 |---|---|---|
 | Claude (Anthropic) | Code and tests: drafted the Python coder, the tests, the live demo and the slides | 57 automated tests pass, including the lossless and Parseval checks; one block was recomputed separately from the coder (Section 3.4) |
-| Claude (Anthropic) | Report text: drafted the Abstract and Sections 2–5 and 9 from our results, including the explanation of how MP3 differs from our coder | A second run of the analysis reproduced every SNR value in Table 2; bibliographic details of all references were checked online, but the MP3 statements were not compared in detail with the full texts of [1] and [7] |
+| Claude (Anthropic) | Report text: drafted the Abstract and Sections 2–5 and 9 from our results, including the explanation of how MP3 differs from our coder | Necip Sökmen's run of the analysis on his own computer and a second run gave the same values in every table of Section 4 (Section 3.4); bibliographic details of all references were checked online, but the MP3 statements were not compared in detail with the full texts of [1] and [7] |
 | Claude (Anthropic), ChatGPT (OpenAI) | Listening test: built the test page, combined the 12 answer forms and calculated the statistics | All 192 answers were recounted against the answer key, and the totals from both tools agreed |
 
 ## 9 Conclusion
